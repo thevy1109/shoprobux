@@ -1,27 +1,1766 @@
-<!doctype html>
-<html lang="vi">
+<!DOCTYPE html>
+<html lang="vi" class="dark">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090914"><title>REMROBUX — Roblox Gaming Store</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HakuruROBUX — Nạp Robux Giá Tốt & Tự Động</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        // Cấu hình bảng màu tối #07080C với điểm nhấn Neon Cyan (#00F0FF) và Neon Purple (#9D4EDD)
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#07080C',
+                        surface: '#0E1017',
+                        surface2: '#151822',
+                        neonCyan: '#00F0FF',
+                        neonPurple: '#9D4EDD',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Thiết lập nền tối, chống tràn ngang và tối ưu tương tác chạm */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #07080C;
+            color: #F3F4F6;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.08), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(157, 78, 221, 0.12), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(0, 240, 255, 0.05), transparent 45%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(14, 16, 23, 0.88);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+            box-shadow: 0 10px 28px -10px rgba(0, 240, 255, 0.14);
+        }
+
+        .pkg-selected {
+            background: linear-gradient(145deg, rgba(0, 240, 255, 0.15), rgba(157, 78, 221, 0.17)) !important;
+            border-color: #00F0FF !important;
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.18);
+        }
+
+        .method-selected {
+            background: rgba(157, 78, 221, 0.16) !important;
+            border-color: #9D4EDD !important;
+            box-shadow: 0 0 18px rgba(157, 78, 221, 0.16);
+        }
+
+        .btn-neon {
+            background: linear-gradient(90deg, #00D2FF 0%, #00F0FF 45%, #9D4EDD 100%);
+            color: #05060A;
+            font-weight: 800;
+            transition: filter 0.15s ease, transform 0.12s ease, box-shadow 0.2s ease;
+        }
+        .btn-neon:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.28);
+        }
+        .btn-neon:active {
+            transform: scale(0.985);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.92); }
+        }
+        .live-dot {
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes buyerSlideIn {
+            0% { opacity: 0; transform: translateY(-6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .buyer-toast-enter {
+            animation: buyerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .qr-crisp-img {
+            image-rendering: -moz-crisp-edges;
+            image-rendering: -webkit-crisp-edges;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+    </style>
 </head>
-<body>
-<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">R</span> REMROBUX</a>
-<nav><a href="#robux">Robux</a><a href="#accounts">Acc Roblox</a><a href="#guide">Hướng dẫn</a></nav>
-<div class="nav-actions"><span id="wallet-pill" class="wallet-pill">Ví: 0đ</span><button id="auth-open" class="btn btn-ghost">Đăng nhập</button><button id="logout" class="btn btn-ghost hidden">Thoát</button><a class="btn btn-primary" href="#wallet">Nạp tiền</a></div>
-</header>
-<main>
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> ROBLOX DIGITAL STORE</div><h1>Nâng cấp cuộc chơi.<br><span>Chạm tới giới hạn.</span></h1><p>Mua Robux và tài khoản Roblox nhanh chóng. Nạp tiền bằng QR ngân hàng, theo dõi đơn hàng ngay trong tài khoản.</p><div class="hero-actions"><a class="btn btn-primary" href="#robux">Khám phá sản phẩm ↗</a><a class="btn btn-ghost" href="#wallet">Nạp vào ví</a></div><div class="hero-stats"><div><b>24/7</b><small>Đặt hàng online</small></div><div><b>An toàn</b><small>Xác nhận thủ công</small></div><div><b>Minh bạch</b><small>Lịch sử giao dịch</small></div></div></div><div class="hero-art"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="game-card"><div class="game-top"><span>REMROBUX / STORE</span><span class="live">● LIVE</span></div><div class="cube">R</div><div class="game-label">LEVEL UP YOUR GAME</div><div class="game-bottom"><span>ROBLOX<br><b>COLLECTION</b></span><span class="game-arrow">↗</span></div></div><div class="float-tag tag-one">✦ Robux deals</div><div class="float-tag tag-two">⚡ Fast checkout</div></div></section>
-<section class="ticker"><span>✦ ROBUX</span><span>✦ ROBLOX ACCOUNTS</span><span>✦ SECURE CHECKOUT</span><span>✦ REMROBUX</span></section>
-<section id="robux" class="section"><div class="section-head"><div><div class="eyebrow">CHOOSE YOUR POWER</div><h2>Gói <span>Robux</span></h2></div><p>Chọn gói phù hợp với bạn.</p></div><div id="robux-grid" class="product-grid"><div class="empty">Đang tải sản phẩm...</div></div></section>
-<section id="accounts" class="section section-alt"><div class="section-head"><div><div class="eyebrow">FIND YOUR NEXT MAIN</div><h2>Acc <span>Roblox</span></h2></div><p>Tài khoản được mô tả rõ ràng trước khi đặt mua.</p></div><div id="accounts-grid" class="product-grid"><div class="empty">Đang tải sản phẩm...</div></div></section>
-<section id="wallet" class="section"><div class="section-head"><div><div class="eyebrow">YOUR BALANCE</div><h2>Ví <span>thành viên</span></h2></div><p>Đăng nhập để tạo yêu cầu nạp tiền.</p></div><div class="wallet-layout"><div class="panel balance-panel"><div class="panel-label">SỐ DƯ HIỆN TẠI</div><div id="wallet-balance" class="balance">0đ</div><p id="wallet-user" class="muted">Bạn chưa đăng nhập.</p><button class="btn btn-primary" id="deposit-open">Tạo yêu cầu nạp</button></div><div class="panel"><h3>Lịch sử gần đây</h3><div id="history" class="history muted">Đăng nhập để xem lịch sử.</div></div></div></section>
-<section id="guide" class="section section-alt"><div class="section-head"><div><div class="eyebrow">HOW IT WORKS</div><h2>Mua hàng <span>đơn giản</span></h2></div></div><div class="steps"><div class="step"><b>01</b><h3>Tạo tài khoản</h3><p>Đăng ký bằng email và xác nhận email nếu được yêu cầu.</p></div><div class="step"><b>02</b><h3>Nạp tiền</h3><p>Tạo mã nạp, quét QR và nhập đúng nội dung chuyển khoản.</p></div><div class="step"><b>03</b><h3>Chờ xác nhận</h3><p>Admin kiểm tra giao dịch ngân hàng rồi duyệt số dư.</p></div><div class="step"><b>04</b><h3>Đặt hàng</h3><p>Dùng số dư mua sản phẩm và theo dõi trạng thái đơn.</p></div></div></section>
-</main>
-<footer><a class="brand" href="#">REMROBUX</a><span>© <span id="year"></span> REMROBUX. Chỉ sử dụng cho giao dịch hợp pháp.</span><a href="admin.html">Quản trị</a></footer>
-<div id="toast" class="toast"></div>
-<div id="auth-modal" class="modal"><div class="modal-box"><button class="close" data-close="auth-modal">×</button><div class="eyebrow">MEMBER ACCESS</div><h2 id="auth-title">Đăng nhập</h2><form id="auth-form"><label>Email<input id="auth-email" type="email" required autocomplete="email"></label><label>Mật khẩu<input id="auth-password" type="password" required minlength="8" autocomplete="current-password"></label><button class="btn btn-primary full" id="auth-submit">Đăng nhập</button></form><p class="muted" id="auth-switch">Chưa có tài khoản? <a href="#" id="toggle-auth">Đăng ký</a></p></div></div>
-<div id="deposit-modal" class="modal"><div class="modal-box"><button class="close" data-close="deposit-modal">×</button><div class="eyebrow">ADD FUNDS</div><h2>Nạp tiền vào ví</h2><form id="deposit-form"><label>Số tiền (VNĐ)<input id="deposit-amount" type="number" min="10000" step="1000" required placeholder="Ví dụ: 50000"></label><button class="btn btn-primary full">Tạo mã nạp & QR</button></form><div id="deposit-result"></div></div></div>
-<script src="app.js"></script>
-</body></html>
+<body class="min-h-screen flex flex-col selection:bg-cyan-400/30 selection:text-cyan-200">
+
+    <!-- 1. HEADER (Không có nút Cài đặt / chỉnh sửa / xuất mã) -->
+    <header class="sticky top-0 z-30 glass-card border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-2.5 flex-wrap">
+            <!-- Logo Thương Hiệu HakuruROBUX -->
+            <a href="#" class="flex items-center gap-2.5 min-w-0 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 p-[1.5px] shrink-0 shadow-[0_0_16px_rgba(0,240,255,0.28)]">
+                    <div class="w-full h-full rounded-[10.5px] bg-[#0B0D14] flex items-center justify-center">
+                        <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                            <rect x="9.3" y="9.3" width="5.4" height="5.4" rx="0.8" fill="#A855F7"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="truncate">
+                    <div class="text-base sm:text-lg font-black tracking-tight text-white truncate">
+                        HakuruROBUX
+                    </div>
+                    <div class="text-[10px] font-semibold uppercase tracking-widest text-cyan-400/90 hidden sm:block">
+                        Robux Top-Up • Instant Flow
+                    </div>
+                </div>
+            </a>
+
+            <!-- Huy Hiệu Trạng Thái & Rate Tham Khảo -->
+            <div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                <span class="text-slate-300 font-medium">Trạng thái:</span>
+                <span class="text-emerald-400 font-bold">Đang hoạt động</span>
+                <span class="text-white/15">|</span>
+                <span class="text-slate-400">Rate tham khảo:</span>
+                <span id="headerRateText" class="text-cyan-300 font-bold">~3,897đ / 100 R$</span>
+            </div>
+
+            <!-- Nút Mở Tab Mới Trang TikTok Cá Nhân -->
+            <div class="flex items-center gap-2 shrink-0">
+                <a
+                    href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/35 text-purple-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+                    title="Mở trang cá nhân TikTok (@admincheck0)"
+                >
+                    <i data-lucide="video" class="w-3.5 h-3.5 text-cyan-300"></i>
+                    <span>TikTok @admincheck0</span>
+                    <i data-lucide="external-link" class="w-3 h-3 opacity-80"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- DẢI ĐƠN HÀNG GẦN ĐÂY -->
+    <div class="border-b border-white/[0.06] bg-[#0B0D13]/90 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold shrink-0 z-10 bg-[#0B0D13]">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 live-dot"></span>
+                ĐƠN GẦN ĐÂY
+            </span>
+            <div class="flex-1 overflow-x-auto no-scrollbar">
+                <div id="liveTickerContainer" class="flex items-center gap-2.5 w-max"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THÔNG BÁO GIẢ LẬP NGƯỜI NẠP TỰ ĐỘNG MỖI 2 GIÂY -->
+    <div class="border-b border-cyan-400/15 bg-gradient-to-r from-[#0B101B] via-[#101222] to-[#0C121D]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            <div id="buyerAlertCard" class="buyer-toast-enter min-w-0 flex-1 flex items-center gap-2.5 rounded-xl bg-white/[0.035] border border-cyan-400/25 px-3 py-1.5 shadow-[0_0_24px_rgba(0,240,255,0.08)]">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400/20 to-purple-500/25 border border-cyan-400/35 text-cyan-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="badge-check" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0 flex-1 text-xs leading-snug">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wide">
+                            Vừa nạp xong
+                        </span>
+                        <span id="buyerAlertUser" class="font-extrabold text-white truncate">@GiaBao_RBL</span>
+                        <span id="buyerAlertTime" class="text-[11px] text-slate-400">• Vừa xong</span>
+                    </div>
+                    <div class="text-[11px] text-slate-300 mt-0.5 truncate">
+                        Đã nạp <strong id="buyerAlertRobux" class="text-cyan-300 font-extrabold">1,200 Robux</strong>
+                        (<span id="buyerAlertMethod" class="text-purple-300 font-bold">Robux lậu</span>) •
+                        <span id="buyerAlertAmount" class="text-emerald-300 font-bold">50.000₫</span>
+                    </div>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                id="toggleBuyerFeedBtn"
+                onclick="toggleBuyerNotificationFeed()"
+                class="px-2.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-[11px] font-bold text-slate-200 inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                title="Tạm dừng hoặc tiếp tục thông báo người nạp mỗi 2 giây"
+            >
+                <i id="toggleBuyerFeedIcon" data-lucide="pause" class="w-3.5 h-3.5 text-cyan-300"></i>
+                <span id="toggleBuyerFeedLabel">Tự động 2s</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+        <!-- TIÊU ĐỀ GIỚI THIỆU -->
+        <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-purple-300 text-xs font-bold mb-3">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-300"></i>
+                    <span>Robux lậu & Robux 1s • Chuyển khoản QR & Thẻ Cào</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+                    Nạp Robux Nhanh Chóng — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">HakuruROBUX</span>
+                </h1>
+                <p class="text-sm text-slate-400 mt-1.5 max-w-2xl">
+                    Nhập tên tài khoản Roblox, chọn gói Robux hoặc số lượng tùy chỉnh, chọn Robux lậu hoặc Robux 1s và thanh toán bằng chuyển khoản QR hoặc thẻ cào chỉ trong 3 bước.
+                </p>
+            </div>
+
+            <!-- Trạng Thái & Rate Trên Điện Thoại -->
+            <div class="flex md:hidden items-center justify-between px-3.5 py-2 rounded-xl glass-card text-xs">
+                <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+                    <span>Đang hoạt động</span>
+                </span>
+                <span class="text-slate-400">Rate: <strong id="mobileRateText" class="text-cyan-300">~3,897đ / 100 R$</strong></span>
+            </div>
+        </section>
+
+        <!-- LƯỚI ĐẶT HÀNG 3 BƯỚC -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- CỘT TRÁI: BƯỚC 1 & BƯỚC 2 (8 CỘT) -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- ========================================================= -->
+                <!-- BƯỚC 1: NHẬP TÊN TÀI KHOẢN ROBLOX & XEM TRƯỚC HỒ SƠ      -->
+                <!-- ========================================================= -->
+                <section class="glass-card rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-cyan-400/15 border border-cyan-400/40 text-cyan-300 text-xs font-black flex items-center justify-center">
+                                1
+                            </span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold text-white">Nhập Tên Tài Khoản Roblox</h2>
+                                <p class="text-xs text-slate-400">Kiểm tra thẻ xem trước hồ sơ trước khi chọn gói</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            Sẵn sàng nạp
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                        <!-- Ô Nhập Tài Khoản & Chọn / Tải Avatar -->
+                        <div class="md:col-span-7 space-y-3">
+                            <div>
+                                <label for="robloxUsernameInput" class="block text-xs font-bold text-slate-300 mb-1.5">
+                                    Tên tài khoản Roblox
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cyan-400 font-bold text-sm">@</span>
+                                    <input
+                                        type="text"
+                                        id="robloxUsernameInput"
+                                        value=""
+                                        placeholder="Nhập tên tài khoản của bạn"
+                                        oninput="handleUsernameInput(this.value)"
+                                        class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-surface2 border border-white/10 focus:border-cyan-400 focus:outline-none text-sm font-bold text-white placeholder-slate-500"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Avatar Mẫu & Tải Avatar Từ Máy -->
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-[11px] text-slate-400">Avatar mẫu:</span>
+                                    <div id="avatarPresetRow" class="flex items-center gap-1.5 flex-wrap"></div>
+                                </div>
+                                <label class="px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-cyan-300 cursor-pointer inline-flex items-center gap-1 transition-colors">
+                                    <i data-lucide="upload" class="w-3 h-3"></i>
+                                    <span>Tải avatar</span>
+                                    <input type="file" accept="image/*" onchange="handleCustomAvatarUpload(event)" class="hidden">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Thẻ Xem Trước Hồ Sơ Roblox -->
+                        <div class="md:col-span-5">
+                            <div class="rounded-2xl bg-gradient-to-br from-[#161926] to-[#0D0F18] border border-cyan-400/25 p-3.5 flex items-center gap-3.5 relative overflow-hidden">
+                                <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-cyan-400/10 blur-xl pointer-events-none"></div>
+                                <div class="relative shrink-0">
+                                    <div id="liveAvatarBox" class="w-16 h-16 rounded-2xl bg-surface2 border border-white/15 overflow-hidden flex items-center justify-center"></div>
+                                    <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 border-[2.5px] border-[#111420]" title="Online"></span>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-1">
+                                        <span id="previewDisplayName" class="text-sm font-extrabold text-white truncate">Nhập tên tài khoản của bạn</span>
+                                        <svg class="w-4 h-4 text-cyan-400 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2l2.4 2.1 3.2-.2.8 3.1 2.7 1.6-1 3 1 3-2.7 1.6-.8 3.1-3.2-.2L12 22l-2.4-2.1-3.2.2-.8-3.1-2.7-1.6 1-3-1-3 2.7-1.6.8-3.1 3.2.2L12 2zm-1.1 12.6l5.1-5.1-1.4-1.4-3.7 3.7-1.7-1.7-1.4 1.4 3.1 3.1z"/>
+                                        </svg>
+                                    </div>
+                                    <div id="previewHandle" class="text-xs text-slate-400 truncate">Nhập tên tài khoản của bạn</div>
+                                    <div class="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/[0.05] text-[10px] font-semibold text-cyan-300">
+                                        <i data-lucide="shield-check" class="w-3 h-3"></i>
+                                        <span>Xem trước hồ sơ</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========================================================= -->
+                <!-- BƯỚC 2: CHỌN GÓI ROBUX & HÌNH THỨC GIAO                    -->
+                <!-- ========================================================= -->
+                <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 text-xs font-black flex items-center justify-center">
+                                2
+                            </span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold text-white">Chọn Gói Robux & Hình Thức Giao</h2>
+                                <p class="text-xs text-slate-400">Giá VNĐ giữ nguyên — Robux 1s giảm 60% Robux nhận về (nhận 40%)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chuyển Đổi Hình Thức: Robux lậu / Robux 1s -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-2">Phương thức nhận Robux</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Thẻ Robux lậu -->
+                            <button type="button" id="methodGroupBtn" onclick="selectDeliveryMethod('group')" class="method-selected p-3.5 rounded-xl bg-surface2 border border-white/10 text-left flex items-start gap-3 transition-all">
+                                <div class="w-9 h-9 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-sm font-extrabold text-white">Robux lậu</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300">Nhận 100% R$</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                                        Nhận đủ 100% số Robux của gói với mức giá VNĐ giữ nguyên.
+                                    </p>
+                                    <div class="mt-2 rounded-lg bg-rose-500/10 border border-rose-500/25 px-2.5 py-2 text-[10.5px] leading-snug space-y-1">
+                                        <div class="text-rose-200 font-semibold">
+                                            <strong class="text-rose-300">Lưu ý:</strong> Không nạp acc chính — Roblox cấm acc admin không chịu trách nhiệm.
+                                        </div>
+                                        <div class="text-emerald-200 font-semibold">
+                                            <strong class="text-emerald-300">Cách xài đúng:</strong> Nạp vô acc phụ và gift sang acc chính — đảm bảo 100% không cấm acc.
+                                        </div>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <!-- Thẻ Robux 1s -->
+                            <button type="button" id="methodGamepassBtn" onclick="selectDeliveryMethod('gamepass')" class="p-3.5 rounded-xl bg-surface2 border border-white/10 text-left flex items-start gap-3 transition-all">
+                                <div class="w-9 h-9 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="zap" class="w-4 h-4"></i>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-sm font-extrabold text-white">Robux 1s</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300">-60% Robux (Nhận 40%)</span>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                                        Giá VNĐ giữ nguyên, số Robux nhận về giảm 60% (nhân 0.4 làm tròn).
+                                    </p>
+                                    <div class="mt-2 rounded-lg bg-cyan-500/10 border border-cyan-400/25 px-2.5 py-2 text-[10.5px] leading-snug text-cyan-100 font-semibold">
+                                        <strong class="text-cyan-300">Lưu ý:</strong> Đây là Robux chính hãng được phân phối bởi Roblox — mức rate cực thấp, an toàn để nạp acc chính.
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Danh Sách 5 Gói Mặc Định + Ô Tùy Chỉnh -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 mb-2">Danh sách gói Robux</label>
+                        <div id="packagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- Ô Nhập Số Lượng Robux Tùy Chỉnh -->
+                    <div id="customAmountBox" class="rounded-xl bg-surface2/90 border border-white/10 p-3.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
+                                    <i data-lucide="calculator" class="w-3.5 h-3.5 text-cyan-400"></i>
+                                    <span>Số lượng Robux tùy chỉnh</span>
+                                </div>
+                                <p id="customRobuxHintText" class="text-[11px] text-slate-400 mt-0.5">
+                                    Nhập số Robux gốc (từ 10 đến 500,000 R$) • Robux 1s giảm 60% Robux (nhận 40%)
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input
+                                    type="number"
+                                    id="customRobuxInput"
+                                    min="10"
+                                    max="500000"
+                                    value="2500"
+                                    oninput="handleCustomRobuxChange(this.value)"
+                                    class="w-32 px-3 py-2 rounded-xl bg-[#090B10] border border-white/15 focus:border-cyan-400 focus:outline-none text-sm font-extrabold text-cyan-300 text-right"
+                                >
+                                <span class="text-xs font-bold text-slate-400">R$</span>
+                            </div>
+                        </div>
+                        <div class="mt-2.5 pt-2.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                            <span class="text-slate-400">Robux thực nhận & giá tạm tính:</span>
+                            <span id="customReceivedValueText" class="font-extrabold text-cyan-300 text-right">2,500 R$ (100% Robux lậu) • 97.425₫</span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- CỘT PHẢI: BƯỚC 3 TÓM TẮT ĐƠN HÀNG & HƯỚNG DẪN GỬI BILL (4 CỘT) -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
+                <div class="glass-card rounded-2xl p-5 border border-cyan-400/25 shadow-[0_12px_40px_-15px_rgba(0,240,255,0.2)]">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400 to-purple-600 text-[#05060A] text-xs font-black flex items-center justify-center">
+                                3
+                            </span>
+                            <h2 class="text-base font-extrabold text-white">Tóm Tắt Đơn Hàng</h2>
+                        </div>
+                        <span id="summaryOrderPreviewCode" class="text-[11px] font-mono font-bold text-cyan-300 bg-cyan-400/10 px-2 py-0.5 rounded">
+                            #HKR8492
+                        </span>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs border-b border-white/10 pb-4 mb-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-400 shrink-0">Tài khoản Roblox:</span>
+                            <span id="summaryUsername" class="font-bold text-white text-right truncate">Nhập tên tài khoản của bạn</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-400 shrink-0">Robux nhận về:</span>
+                            <span id="summaryRobux" class="font-extrabold text-cyan-300 text-sm text-right">650 R$</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400">Hình thức giao:</span>
+                            <span id="summaryMethod" class="font-bold text-purple-300">Robux lậu</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-slate-400">Mức nhận:</span>
+                            <span id="summaryEta" class="font-semibold text-slate-200">Nhận 100% Robux lậu</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-baseline justify-between mb-4">
+                        <span class="text-xs font-bold text-slate-300">Tổng thanh toán:</span>
+                        <span id="summaryTotalVnd" class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">
+                            20.000₫
+                        </span>
+                    </div>
+
+                    <button type="button" onclick="openCheckoutModal('qr')" class="w-full py-3.5 px-4 rounded-xl btn-neon text-sm flex items-center justify-center gap-2">
+                        <i data-lucide="qr-code" class="w-4 h-4"></i>
+                        <span>Tạo Mã Đơn & Thanh Toán QR / Thẻ Cào</span>
+                    </button>
+
+                    <!-- Hướng Dẫn Gửi Bill -->
+                    <div class="mt-3.5 rounded-xl bg-purple-500/10 border border-purple-400/25 p-3 text-[11px] space-y-1.5">
+                        <div class="font-extrabold text-purple-200 flex items-center gap-1.5">
+                            <i data-lucide="camera" class="w-3.5 h-3.5 text-cyan-300 shrink-0"></i>
+                            <span>Hướng dẫn gửi bill cho Admin</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">
+                            Chụp màn hình <strong>bill chuyển khoản</strong> hoặc <strong>đơn thẻ cào đã nhận</strong> và truy cập trang TikTok cá nhân để gửi cho Admin check.
+                        </p>
+                        <a href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 font-bold">
+                            <span>Mở trang TikTok (@admincheck0)</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Thẻ Liên Hệ TikTok Cá Nhân -->
+                <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-xs font-extrabold text-white">Cần hỗ trợ nạp nhanh?</div>
+                        <div class="text-[11px] text-slate-400 truncate">Gửi bill trực tiếp cho Admin check</div>
+                        <div class="text-[10px] font-semibold text-purple-300 truncate mt-0.5">TikTok cá nhân: @admincheck0</div>
+                    </div>
+                    <a href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/30 text-purple-300 text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-colors" title="Mở trang cá nhân TikTok (@admincheck0)">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                        <span>TikTok</span>
+                    </a>
+                </div>
+            </aside>
+        </div>
+
+        <!-- HƯỚNG DẪN GỬI BILL & FAQ Ở CUỐI TRANG -->
+        <section class="glass-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-8 h-8 rounded-xl bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center">
+                    <i data-lucide="help-circle" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">Hướng Dẫn Gửi Bill & Câu Hỏi Thường Gặp</h2>
+                    <p class="text-xs text-slate-400">Giải thích Robux lậu, Robux 1s, thanh toán QR / thẻ cào và cách gửi bill</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="rounded-xl bg-surface2/80 border border-white/[0.07] p-4 space-y-1.5">
+                    <div class="font-extrabold text-cyan-300 text-sm">1. Robux lậu & Robux 1s</div>
+                    <p class="text-slate-300 leading-relaxed">
+                        <strong>Robux lậu</strong> nhận 100% Robux, giữ nguyên giá (nên nạp acc phụ và gift sang acc chính). <strong>Robux 1s</strong> giữ nguyên giá nhưng số Robux nhận về giảm 60% (nhân 0.4 làm tròn), an toàn để nạp acc chính.
+                    </p>
+                </div>
+                <div class="rounded-xl bg-surface2/80 border border-white/[0.07] p-4 space-y-1.5">
+                    <div class="font-extrabold text-rose-300 text-sm">2. Lưu ý chuyển khoản QR & Thẻ cào</div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Chuyển khoản QR bắt buộc nhập <strong>đúng nội dung chuyển khoản</strong> (sai sẽ bị <strong>mất tiền</strong>). Với <strong>thẻ cào</strong>, chọn đúng loại thẻ và mệnh giá, nhập chính xác Mã thẻ & Số Seri rồi bấm <strong>Nhận đơn</strong>.
+                    </p>
+                </div>
+                <div class="rounded-xl bg-surface2/80 border border-white/[0.07] p-4 space-y-1.5">
+                    <div class="font-extrabold text-purple-300 text-sm">3. Cách gửi bill cho Admin check</div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Chụp màn hình <strong>bill chuyển khoản</strong> hoặc <strong>bảng xác nhận đơn thẻ cào</strong> và truy cập trang TikTok cá nhân để gửi bill cho Admin check.
+                    </p>
+                    <a href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 font-bold pt-0.5">
+                        <span>Truy cập TikTok @admincheck0</span>
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/[0.07] bg-[#06070B] py-5 px-4 sm:px-6 text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>
+                <strong class="text-slate-200">HakuruROBUX</strong> — Cửa hàng nạp Robux. Không liên kết chính thức với Roblox Corporation.
+            </div>
+            <div class="text-[11px] text-slate-500">
+                HakuruROBUX Storefront
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL PHIẾU THANH TOÁN ĐƠN HÀNG (CHUYỂN KHOẢN QR & THẺ CÀO)          -->
+    <!-- ===================================================================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="glass-card w-full max-w-xl rounded-3xl border border-cyan-400/30 p-5 sm:p-6 my-auto shadow-2xl space-y-5 max-h-[92dvh] overflow-y-auto">
+            <!-- Header Phiếu Thanh Toán -->
+            <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3.5">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-cyan-300 uppercase tracking-wider">
+                        <span>Phiếu Thanh Toán Đơn Hàng</span>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-black text-white mt-0.5">
+                        Mã Đơn: <span id="modalOrderCode" class="font-mono text-cyan-300">#HKR8492</span>
+                    </h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="regenerateOrderCode()" title="Tạo mã đơn mới" class="px-2.5 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[11px] font-bold text-slate-200 inline-flex items-center gap-1">
+                        <i data-lucide="refresh-cw" class="w-3 h-3 text-cyan-400"></i>
+                        <span>Đổi mã</span>
+                    </button>
+                    <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] flex items-center justify-center text-slate-300">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tóm Tắt Thông Tin Đơn -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 rounded-2xl bg-surface2 p-3.5 border border-white/[0.07] text-xs">
+                <div>
+                    <div class="text-[10px] text-slate-400">Tài khoản</div>
+                    <div id="modalUsername" class="font-extrabold text-white truncate">Nhập tên tài khoản của bạn</div>
+                </div>
+                <div>
+                    <div class="text-[10px] text-slate-400">Robux nhận về</div>
+                    <div id="modalRobux" class="font-extrabold text-cyan-300">650 R$</div>
+                </div>
+                <div>
+                    <div class="text-[10px] text-slate-400">Hình thức</div>
+                    <div id="modalMethod" class="font-extrabold text-purple-300">Robux lậu</div>
+                </div>
+                <div>
+                    <div class="text-[10px] text-slate-400">Giá gói VNĐ</div>
+                    <div id="modalAmountVnd" class="font-black text-emerald-300">20.000₫</div>
+                </div>
+            </div>
+
+            <!-- Tab Chọn Hình Thức Thanh Toán: Chuyển khoản QR | Thẻ cào -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#090B10] border border-white/10 text-xs font-extrabold">
+                <button
+                    type="button"
+                    id="payTabQrBtn"
+                    onclick="switchPaymentTab('qr')"
+                    class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-purple-500/20 border border-cyan-400/45 text-cyan-200 flex items-center justify-center gap-2 transition-all"
+                >
+                    <i data-lucide="qr-code" class="w-4 h-4 text-cyan-300"></i>
+                    <span>Chuyển khoản QR</span>
+                </button>
+                <button
+                    type="button"
+                    id="payTabCardBtn"
+                    onclick="switchPaymentTab('card')"
+                    class="py-2.5 px-3 rounded-xl border border-transparent text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all"
+                >
+                    <i data-lucide="credit-card" class="w-4 h-4 text-purple-300"></i>
+                    <span>Thẻ cào</span>
+                </button>
+            </div>
+
+            <!-- PANEL 1: CHUYỂN KHOẢN QR -->
+            <div id="paymentPanelQr" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                    <!-- Thẻ QR Sắc Nét Có Huy Hiệu "TV" Ở Giữa & Chân Thẻ VIETQR | napas 247 -->
+                    <div class="sm:col-span-5 flex flex-col items-center">
+                        <div id="qrDisplayBox" class="w-44 rounded-2xl bg-white p-2.5 border border-pink-200/90 shadow-lg flex flex-col items-center justify-between text-slate-900 select-none">
+                            <div class="relative w-full aspect-square rounded-xl bg-white flex flex-col justify-between overflow-hidden">
+                                <img id="qrCardImage" src="" alt="QR Thanh Toán" class="qr-crisp-img hidden w-full h-full object-contain">
+
+                                <div id="qrCardPlaceholder" class="w-full h-full flex flex-col items-center justify-between py-2 px-1.5 text-center">
+                                    <span class="text-[9.5px] font-extrabold text-slate-700 leading-tight">
+                                        Quét QR / Chuyển khoản
+                                    </span>
+                                    <div class="w-10 h-10 shrink-0" aria-hidden="true"></div>
+                                    <span class="text-[9px] font-semibold text-slate-500 leading-tight">
+                                        TRAN THE VY
+                                    </span>
+                                </div>
+
+                                <!-- Huy hiệu trung tâm "TV" -->
+                                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                                    <div class="w-9 h-9 rounded-full bg-white p-0.5 shadow-sm flex items-center justify-center">
+                                        <div class="w-full h-full rounded-full bg-pink-50 border border-pink-400/70 flex items-center justify-center">
+                                            <span class="text-[11px] font-black tracking-tight text-pink-600 leading-none">TV</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Nhãn chân thẻ VIETQR | napas 247 -->
+                            <div class="w-full pt-1.5 mt-1 border-t border-slate-100 flex items-center justify-center gap-2 text-[10px] leading-none">
+                                <span class="font-black tracking-tight">
+                                    <span class="text-red-600">V</span><span class="text-slate-800">IETQR</span>
+                                </span>
+                                <span class="text-slate-300">|</span>
+                                <span class="font-extrabold italic tracking-tight">
+                                    <span class="text-blue-900">napas</span><span class="text-lime-500">247</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <label class="mt-2 px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[10.5px] font-bold text-cyan-300 cursor-pointer inline-flex items-center gap-1 transition-colors">
+                            <i data-lucide="image-plus" class="w-3 h-3"></i>
+                            <span>Tải ảnh QR (giữ nguyên nét)</span>
+                            <input type="file" accept="image/*" onchange="handleQrFileUpload(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- Thông Tin Người Nhận, Cú Pháp Chuyển Khoản & Cảnh Báo -->
+                    <div class="sm:col-span-7 space-y-2.5 text-xs">
+                        <div class="rounded-xl bg-surface2 p-3 border border-white/[0.07] space-y-1.5">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-400 shrink-0">Ngân hàng / Ví:</span>
+                                <span class="font-bold text-white text-right">MoMo / VietQR (Napas 247)</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-400 shrink-0">Số tài khoản:</span>
+                                <span class="font-mono font-bold text-cyan-300 text-right break-all">PSP2630211500000209</span>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-slate-400 shrink-0">Tên người nhận:</span>
+                                <span class="font-bold text-white text-right">TRAN THE VY</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">
+                                Nội dung chuyển khoản (Bắt buộc đúng cú pháp):
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <input
+                                    type="text"
+                                    id="transferSyntaxInput"
+                                    readonly
+                                    value="HKR8492 Nhap_ten_tai_khoan_cua_ban"
+                                    class="flex-1 px-3 py-2 rounded-xl bg-[#090B10] border border-cyan-400/35 font-mono text-xs font-extrabold text-cyan-300 focus:outline-none"
+                                >
+                                <button type="button" onclick="copyTransferSyntax()" class="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-cyan-200 font-bold text-xs shrink-0">
+                                    Copy
+                                </button>
+                            </div>
+                            <!-- Cảnh báo nhập sai nội dung chuyển khoản sẽ mất tiền -->
+                            <div class="mt-2 rounded-xl bg-rose-500/12 border border-rose-500/35 px-3 py-2 text-[11px] text-rose-200 font-semibold flex items-start gap-2">
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+                                <span>
+                                    Cảnh báo: Bắt buộc nhập đúng nội dung chuyển khoản bên trên. Nếu nhập sai hoặc thiếu nội dung chuyển khoản sẽ bị mất tiền.
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hướng Dẫn Gửi Bill Trong Tab QR -->
+                <div class="rounded-2xl bg-purple-500/10 border border-purple-400/30 p-3.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="font-extrabold text-purple-200 flex items-center gap-1.5">
+                            <i data-lucide="camera" class="w-4 h-4 text-cyan-300 shrink-0"></i>
+                            <span>Hướng dẫn gửi bill</span>
+                        </div>
+                        <p class="text-[11px] text-slate-200 leading-relaxed">
+                            Chụp màn hình bill chuyển khoản sau khi thanh toán và truy cập trang TikTok cá nhân để gửi bill cho Admin check.
+                        </p>
+                    </div>
+                    <a href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-purple-200 text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                        <span>TikTok @admincheck0</span>
+                    </a>
+                </div>
+
+                <!-- Biên Lai Chuyển Khoản -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="orderReceiptTextarea" class="text-xs font-bold text-slate-300">
+                            Biên lai đơn hàng (Gửi kèm bill cho Admin):
+                        </label>
+                        <button type="button" onclick="copyOrderReceipt()" class="text-xs font-extrabold text-cyan-300 hover:text-cyan-200 inline-flex items-center gap-1">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Sao chép nội dung đơn</span>
+                        </button>
+                    </div>
+                    <textarea
+                        id="orderReceiptTextarea"
+                        rows="7"
+                        readonly
+                        class="w-full p-3 rounded-xl bg-[#090B10] border border-white/10 font-mono text-[11px] text-slate-200 leading-relaxed focus:outline-none"
+                    ></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-white/10">
+                    <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-slate-200">
+                        Đóng
+                    </button>
+                    <button type="button" onclick="confirmQrSimulatedOrder()" class="px-5 py-2.5 rounded-xl btn-neon text-xs">
+                        Đã chuyển khoản (Lưu vào đơn gần đây)
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL 2: THANH TOÁN BẰNG THẺ CÀO & BẢNG XÁC NHẬN ĐƠN SAU KHI BẤM "NHẬN ĐƠN" -->
+            <div id="paymentPanelCard" class="hidden space-y-4 text-xs">
+                <div class="rounded-2xl bg-surface2/80 border border-purple-400/25 p-4 space-y-3.5">
+                    <div>
+                        <div class="text-sm font-extrabold text-white flex items-center gap-1.5">
+                            <i data-lucide="credit-card" class="w-4 h-4 text-purple-300"></i>
+                            <span>Nhập Thông Tin Thẻ Cào</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-0.5">
+                            Chọn loại thẻ, mệnh giá thẻ, nhập Mã thẻ và Số Seri rồi bấm <strong>Nhận đơn</strong> để tạo bảng xác nhận đơn.
+                        </p>
+                    </div>
+
+                    <!-- Chọn Loại Thẻ -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1.5">1. Chọn loại thẻ</label>
+                        <div id="cardCarrierGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
+                    </div>
+
+                    <!-- Chọn Mệnh Giá Thẻ -->
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1.5">2. Chọn mệnh giá thẻ</label>
+                        <div id="cardDenomGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+                    </div>
+
+                    <!-- Nhập Mã Thẻ & Số Seri -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="scratchCardPinInput" class="block text-[11px] font-bold text-slate-300 mb-1">
+                                3. Mã thẻ
+                            </label>
+                            <input
+                                type="text"
+                                id="scratchCardPinInput"
+                                placeholder="Nhập mã thẻ cào"
+                                oninput="handleScratchCardFieldChange()"
+                                class="w-full px-3 py-2 rounded-xl bg-[#090B10] border border-white/15 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-white placeholder-slate-500"
+                            >
+                        </div>
+                        <div>
+                            <label for="scratchCardSerialInput" class="block text-[11px] font-bold text-slate-300 mb-1">
+                                4. Số Seri
+                            </label>
+                            <input
+                                type="text"
+                                id="scratchCardSerialInput"
+                                placeholder="Nhập số seri thẻ"
+                                oninput="handleScratchCardFieldChange()"
+                                class="w-full px-3 py-2 rounded-xl bg-[#090B10] border border-white/15 focus:border-cyan-400 focus:outline-none font-mono text-xs font-bold text-white placeholder-slate-500"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Thông Báo Lỗi / Trạng Thái Nhập Liệu Thẻ Cào -->
+                    <div id="cardFormAlertBox" class="hidden rounded-xl bg-rose-500/12 border border-rose-500/35 px-3 py-2 text-[11px] text-rose-200 font-semibold flex items-start gap-2">
+                        <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
+                        <span id="cardFormAlertText">Vui lòng nhập đầy đủ Mã thẻ và Số Seri.</span>
+                    </div>
+
+                    <!-- Nút Nhận Đơn -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+                        <span class="text-[11px] text-slate-400">
+                            Bấm <strong>Nhận đơn</strong> để tạo mã đơn mới & hiện bảng thông tin gửi Admin.
+                        </span>
+                        <button
+                            type="button"
+                            id="receiveCardOrderBtn"
+                            onclick="submitScratchCardOrder()"
+                            class="px-5 py-3 rounded-xl btn-neon text-xs inline-flex items-center justify-center gap-2 shrink-0"
+                        >
+                            <i data-lucide="check-square" class="w-4 h-4"></i>
+                            <span>Nhận đơn</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BẢNG XÁC NHẬN ĐƠN THẺ CÀO HIỂN THỊ SAU KHI BẤM "NHẬN ĐƠN" -->
+                <div id="cardConfirmationSheet" class="hidden rounded-2xl bg-gradient-to-br from-[#121726] via-[#0F1320] to-[#171026] border border-cyan-400/45 p-4 space-y-3.5 shadow-[0_12px_35px_-12px_rgba(0,240,255,0.25)]">
+                    <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                            </span>
+                            <div>
+                                <div class="text-sm font-black text-white">Bảng Thông Tin Đơn Thẻ Cào</div>
+                                <div class="text-[10.5px] text-cyan-300 font-semibold">Đã tạo mã đơn & lưu vào đơn gần đây</div>
+                            </div>
+                        </div>
+                        <span id="confirmCardOrderCode" class="px-2.5 py-1 rounded-lg bg-cyan-400/15 border border-cyan-400/35 font-mono text-xs font-black text-cyan-300">
+                            #HKR8492
+                        </span>
+                    </div>
+
+                    <!-- Các Trường Chi Tiết: Mã đơn, Tên tài khoản Roblox, Gói Robux & Hình thức, Loại thẻ, Mệnh giá thẻ, Mã thẻ, Số Seri -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
+                            <div class="text-[10px] text-slate-400">Mã đơn</div>
+                            <div id="confirmCardCodeVal" class="font-mono font-black text-cyan-300 mt-0.5">#HKR8492</div>
+                        </div>
+                        <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
+                            <div class="text-[10px] text-slate-400">Tên tài khoản Roblox</div>
+                            <div id="confirmCardUserVal" class="font-extrabold text-white truncate mt-0.5">Nhập tên tài khoản của bạn</div>
+                        </div>
+                        <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5 sm:col-span-2">
+                            <div class="text-[10px] text-slate-400">Gói Robux & Hình thức giao</div>
+                            <div id="confirmCardPackageVal" class="font-extrabold text-purple-200 mt-0.5">650 Robux • Robux lậu (Giá gói: 20.000₫)</div>
+                        </div>
+                        <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
+                            <div class="text-[10px] text-slate-400">Loại thẻ</div>
+                            <div id="confirmCardCarrierVal" class="font-extrabold text-white mt-0.5">Viettel</div>
+                        </div>
+                        <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
+                            <div class="text-[10px] text-slate-400">Mệnh giá thẻ</div>
+                            <div id="confirmCardDenomVal" class="font-black text-emerald-300 mt-0.5">20.000₫</div>
+                        </div>
+                        <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
+                            <div class="text-[10px] text-slate-400">Mã thẻ</div>
+                            <div id="confirmCardPinVal" class="font-mono font-extrabold text-cyan-200 break-all mt-0.5">---</div>
+                        </div>
+                        <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
+                            <div class="text-[10px] text-slate-400">Số Seri</div>
+                            <div id="confirmCardSerialVal" class="font-mono font-extrabold text-amber-200 break-all mt-0.5">---</div>
+                        </div>
+                    </div>
+
+                    <!-- Ghi Chú Bắt Buộc Chụp Đơn Này Gửi Cho Admin + Link TikTok Nhấp Vào -->
+                    <div class="rounded-xl bg-amber-500/12 border border-amber-400/40 p-3 space-y-2">
+                        <div class="flex items-start gap-2 text-amber-200 font-bold text-xs leading-snug">
+                            <i data-lucide="camera" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+                            <span>
+                                Ghi chú: Vui lòng chụp màn hình đơn này gửi cho Admin kiểm tra và duyệt Robux nhanh nhất.
+                            </span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                            <a
+                                href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-[11px] font-bold text-cyan-300 hover:text-cyan-200 underline break-all"
+                            >
+                                https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV
+                            </a>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button type="button" onclick="copyCardConfirmationSheet()" class="px-3 py-1.5 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] border border-white/15 text-[11px] font-bold text-slate-100 inline-flex items-center gap-1">
+                                    <i data-lucide="copy" class="w-3 h-3"></i>
+                                    <span>Sao chép đơn</span>
+                                </button>
+                                <a
+                                    href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-purple-500 text-[#05060A] text-[11px] font-black inline-flex items-center gap-1"
+                                >
+                                    <span>Gửi cho Admin (TikTok)</span>
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-white/10">
+                    <button type="button" onclick="closeCheckoutModal()" class="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-xs font-bold text-slate-200">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THÔNG BÁO TOAST -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-[60] px-4 py-2.5 rounded-xl bg-[#121622] border border-cyan-400/40 text-white text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
+        <span id="toastMessage">Đã sao chép!</span>
+    </div>
+
+    <script>
+        const TIKTOK_PROFILE_URL = 'https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV';
+        const BANK_INFO = {
+            bankName: 'MoMo / VietQR (Napas 247)',
+            bankAcc: 'PSP2630211500000209',
+            bankHolder: 'TRAN THE VY'
+        };
+        const ROBUX_1S_MULTIPLIER = 0.4; // Robux 1s giảm 60% Robux nhận về (nhận 40% làm tròn), giữ nguyên giá VNĐ
+
+        // 5 gói mặc định theo đúng bảng giá HakuruROBUX + 1 thẻ Tùy chỉnh
+        const PACKAGES = [
+            { id: 'pkg-650', robux: 650, priceVnd: 20000, tag: '20k • Gói Cơ Bản', hot: false, isCustom: false },
+            { id: 'pkg-1200', robux: 1200, priceVnd: 50000, tag: '50k • Phổ Biến', hot: true, isCustom: false },
+            { id: 'pkg-2200', robux: 2200, priceVnd: 100000, tag: '100k • Siêu Hời', hot: true, isCustom: false },
+            { id: 'pkg-4400', robux: 4400, priceVnd: 200000, tag: '200k • Tiết Kiệm Lớn', hot: false, isCustom: false },
+            { id: 'pkg-8800', robux: 8800, priceVnd: 500000, tag: '500k • Gói VIP', hot: true, isCustom: false },
+            { id: 'pkg-custom', robux: null, priceVnd: null, tag: 'Nhập R$ bất kỳ', hot: false, isCustom: true }
+        ];
+
+        const AVATAR_PRESETS = [
+            { id: 'cyan', label: 'Neon', bg: '#0E2433', accent: '#00F0FF', visor: '#00F0FF' },
+            { id: 'purple', label: 'Void', bg: '#221136', accent: '#A855F7', visor: '#E879F9' },
+            { id: 'crimson', label: 'Blaze', bg: '#2E111A', accent: '#FB7185', visor: '#FBBF24' },
+            { id: 'emerald', label: 'Mint', bg: '#0D2920', accent: '#34D399', visor: '#6EE7B7' }
+        ];
+
+        const CARD_CARRIERS = [
+            { id: 'Viettel', name: 'Viettel', badgeClass: 'text-rose-300' },
+            { id: 'Mobifone', name: 'Mobifone', badgeClass: 'text-sky-300' },
+            { id: 'Vinaphone', name: 'Vinaphone', badgeClass: 'text-blue-300' },
+            { id: 'Garena', name: 'Garena', badgeClass: 'text-amber-300' },
+            { id: 'Zing', name: 'Zing', badgeClass: 'text-emerald-300' }
+        ];
+
+        const CARD_DENOMINATIONS = [10000, 20000, 50000, 100000, 200000, 500000];
+
+        const storeState = {
+            username: '',
+            presetId: 'cyan',
+            customAvatarDataUrl: null,
+            selectedPkgId: 'pkg-650',
+            customRobux: 2500,
+            deliveryMethod: 'group', // 'group' = Robux lậu, 'gamepass' = Robux 1s
+            paymentTab: 'qr', // 'qr' = Chuyển khoản QR, 'card' = Thẻ cào
+            cardCarrier: 'Viettel',
+            cardDenom: 20000,
+            cardPin: '',
+            cardSerial: '',
+            submittedCardOrder: null,
+            orderCode: '#HKR8492',
+            recentOrders: [
+                { user: 'MinhKhang_RBL', robux: 1200, method: 'Robux lậu', time: '1 phút trước' },
+                { user: 'BaoTram2011', robux: 480, method: 'Robux 1s', time: '3 phút trước' },
+                { user: 'KhanhVy_Pro', robux: 4400, method: 'Robux lậu', time: '6 phút trước' },
+                { user: 'TuanAnh_YT', robux: 650, method: 'Robux lậu', time: '9 phút trước' },
+                { user: 'HuyenMy_Roblox', robux: 880, method: 'Robux 1s', time: '12 phút trước' }
+            ]
+        };
+
+        // =====================================================================
+        // ĐỊNH DẠNG & TÍNH TOÁN GIÁ
+        // =====================================================================
+        function formatVnd(amount) {
+            return Math.max(0, Math.round(Number(amount) || 0)).toLocaleString('vi-VN') + '₫';
+        }
+
+        function formatRobux(num) {
+            return Math.max(0, Math.round(Number(num) || 0)).toLocaleString('en-US') + ' R$';
+        }
+
+        function getReceivedRobuxForMethod(baseRobux, methodOverride) {
+            const raw = Math.max(0, Math.round(Number(baseRobux) || 0));
+            const method = methodOverride || storeState.deliveryMethod;
+            if (method === 'gamepass') {
+                return Math.max(1, Math.round(raw * ROBUX_1S_MULTIPLIER));
+            }
+            return raw;
+        }
+
+        function getBaseRatePer100() {
+            const fixedPkgs = PACKAGES.filter(p => !p.isCustom && p.robux > 0 && p.priceVnd > 0);
+            const sumRate = fixedPkgs.reduce((acc, p) => acc + ((p.priceVnd / p.robux) * 100), 0);
+            return sumRate / fixedPkgs.length;
+        }
+
+        function getUnitRatePer100() {
+            const selected = PACKAGES.find(p => p.id === storeState.selectedPkgId);
+            if (selected && !selected.isCustom && selected.robux > 0 && selected.priceVnd > 0) {
+                return Math.round((selected.priceVnd / selected.robux) * 100);
+            }
+            return Math.round(getBaseRatePer100());
+        }
+
+        function getBaseRobuxAmount() {
+            const pkg = PACKAGES.find(p => p.id === storeState.selectedPkgId);
+            if (pkg && pkg.isCustom) {
+                return Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
+            }
+            return pkg && pkg.robux ? pkg.robux : 650;
+        }
+
+        function getActiveRobuxAmount() {
+            return getReceivedRobuxForMethod(getBaseRobuxAmount(), storeState.deliveryMethod);
+        }
+
+        function getPackagePriceVnd(pkg) {
+            if (!pkg) return 20000;
+            if (pkg.isCustom) {
+                const robux = Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
+                return Math.round((robux / 100) * getBaseRatePer100());
+            }
+            return Math.round(Number(pkg.priceVnd) || 0);
+        }
+
+        function getCurrentTotalVnd() {
+            const pkg = PACKAGES.find(p => p.id === storeState.selectedPkgId) || PACKAGES[0];
+            return getPackagePriceVnd(pkg);
+        }
+
+        // =====================================================================
+        // RENDER GIAO DIỆN AN TOÀN
+        // =====================================================================
+        let iconTimer = null;
+        function scheduleIconsRefresh() {
+            if (iconTimer) clearTimeout(iconTimer);
+            iconTimer = setTimeout(() => {
+                iconTimer = null;
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            }, 40);
+        }
+
+        function renderHeaderRate() {
+            const rateText = `~${getUnitRatePer100().toLocaleString('vi-VN')}đ / 100 R$`;
+            const headerEl = document.getElementById('headerRateText');
+            const mobileEl = document.getElementById('mobileRateText');
+            if (headerEl) headerEl.textContent = rateText;
+            if (mobileEl) mobileEl.textContent = rateText;
+        }
+
+        function renderTicker() {
+            const container = document.getElementById('liveTickerContainer');
+            container.innerHTML = storeState.recentOrders.map(order => `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-[11px] whitespace-nowrap">
+                    <span class="font-bold text-slate-200">@${escapeHtml(order.user)}</span>
+                    <span class="text-slate-500">vừa nạp</span>
+                    <span class="font-extrabold text-cyan-300">${Number(order.robux).toLocaleString('en-US')} R$</span>
+                    <span class="text-purple-300/90 font-medium">(${escapeHtml(order.method)})</span>
+                    <span class="text-slate-500">• ${escapeHtml(order.time)}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAvatarPresetsAndPreview() {
+            const presetRow = document.getElementById('avatarPresetRow');
+            presetRow.innerHTML = AVATAR_PRESETS.map(p => {
+                const active = !storeState.customAvatarDataUrl && storeState.presetId === p.id;
+                return `
+                    <button type="button" onclick="selectAvatarPreset('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border flex items-center gap-1.5 transition-all ${active ? 'bg-cyan-400/15 border-cyan-400 text-cyan-200' : 'bg-surface2 border-white/10 text-slate-400 hover:text-white'}">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background:${p.accent}"></span>
+                        <span>${p.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            const avatarBox = document.getElementById('liveAvatarBox');
+            if (storeState.customAvatarDataUrl) {
+                avatarBox.innerHTML = `<img src="${storeState.customAvatarDataUrl}" alt="Avatar" class="w-full h-full object-cover">`;
+            } else {
+                const preset = AVATAR_PRESETS.find(p => p.id === storeState.presetId) || AVATAR_PRESETS[0];
+                avatarBox.innerHTML = `
+                    <svg viewBox="0 0 80 80" class="w-full h-full" style="background:${preset.bg}">
+                        <rect x="22" y="18" width="36" height="34" rx="10" fill="${preset.accent}" opacity="0.22" stroke="${preset.accent}" stroke-width="2"/>
+                        <rect x="27" y="28" width="26" height="10" rx="5" fill="#090B10"/>
+                        <circle cx="35" cy="33" r="2.3" fill="${preset.visor}"/>
+                        <circle cx="45" cy="33" r="2.3" fill="${preset.visor}"/>
+                        <path d="M20 74c2-12 10-18 20-18s18 6 20 18" fill="${preset.accent}" opacity="0.32"/>
+                    </svg>
+                `;
+            }
+
+            const cleanName = (storeState.username || '').trim().replace(/^@+/, '');
+            const displayAccountText = cleanName || 'Nhập tên tài khoản của bạn';
+            document.getElementById('previewDisplayName').textContent = displayAccountText;
+            document.getElementById('previewHandle').textContent = cleanName ? '@' + cleanName : 'Nhập tên tài khoản của bạn';
+            document.getElementById('summaryUsername').textContent = cleanName ? '@' + cleanName : 'Nhập tên tài khoản của bạn';
+        }
+
+        function renderPackagesGrid() {
+            const grid = document.getElementById('packagesGrid');
+            const is1s = storeState.deliveryMethod === 'gamepass';
+
+            grid.innerHTML = PACKAGES.map(pkg => {
+                const isSelected = pkg.id === storeState.selectedPkgId;
+                const priceText = formatVnd(getPackagePriceVnd(pkg));
+                const baseRobux = Number(pkg.robux) || 0;
+                const receivedRobux = getReceivedRobuxForMethod(baseRobux, storeState.deliveryMethod);
+
+                let robuxLabel = 'Tùy chỉnh';
+                let subLabel = pkg.tag;
+                let extraRobuxNote = '';
+
+                if (!pkg.isCustom) {
+                    if (is1s) {
+                        robuxLabel = `${receivedRobux.toLocaleString('en-US')} Robux`;
+                        extraRobuxNote = `Gốc ${baseRobux.toLocaleString('en-US')} R$ (-60%)`;
+                        subLabel = `${pkg.tag} • Robux 1s (Nhận 40%)`;
+                    } else {
+                        robuxLabel = `${baseRobux.toLocaleString('en-US')} Robux`;
+                        subLabel = `${pkg.tag} • Robux lậu (100%)`;
+                    }
+                } else {
+                    const customBaseVal = Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
+                    const customRecvVal = getReceivedRobuxForMethod(customBaseVal, storeState.deliveryMethod);
+                    if (is1s) {
+                        robuxLabel = `${customRecvVal.toLocaleString('en-US')} R$ (1s)`;
+                        extraRobuxNote = `Gốc ${customBaseVal.toLocaleString('en-US')} R$ (-60%)`;
+                        subLabel = 'Tùy chỉnh • Robux 1s (Nhận 40%)';
+                    } else {
+                        robuxLabel = 'Tùy chỉnh';
+                        extraRobuxNote = `${customBaseVal.toLocaleString('en-US')} R$ gốc`;
+                        subLabel = pkg.tag;
+                    }
+                }
+
+                return `
+                    <button type="button" onclick="selectPackage('${pkg.id}')" class="relative rounded-xl bg-surface2 border border-white/10 p-3 text-left glass-card-hover flex flex-col justify-between min-h-[104px] ${isSelected ? 'pkg-selected' : ''}">
+                        ${pkg.hot && !pkg.isCustom ? `
+                            <span class="absolute -top-2 right-2 px-1.5 py-0.5 rounded bg-gradient-to-r from-cyan-400 to-purple-500 text-[#05060A] text-[9px] font-black uppercase tracking-wider">
+                                Hot
+                            </span>
+                        ` : ''}
+                        <div class="flex items-start justify-between gap-1">
+                            <div>
+                                <span class="text-sm font-black text-white leading-tight block">${escapeHtml(robuxLabel)}</span>
+                                ${extraRobuxNote ? `<span class="text-[10px] font-bold text-amber-300/95 block mt-0.5">${escapeHtml(extraRobuxNote)}</span>` : ''}
+                            </div>
+                            <svg class="w-4 h-4 text-cyan-300 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                                <rect x="9.5" y="9.5" width="5" height="5" rx="0.7" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="mt-2">
+                            <div class="text-xs font-extrabold ${isSelected ? 'text-cyan-300' : 'text-slate-200'}">${priceText}</div>
+                            <div class="text-[10px] text-purple-300/90 font-semibold mt-0.5 truncate">${escapeHtml(subLabel)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const isCustomSelected = storeState.selectedPkgId === 'pkg-custom';
+            document.getElementById('customAmountBox').classList.toggle('ring-1', isCustomSelected);
+            document.getElementById('customAmountBox').classList.toggle('ring-cyan-400/50', isCustomSelected);
+
+            const customBase = Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
+            const customReceived = getReceivedRobuxForMethod(customBase, storeState.deliveryMethod);
+            const customPriceVnd = getPackagePriceVnd({ isCustom: true });
+
+            document.getElementById('customReceivedValueText').textContent = is1s
+                ? `${customReceived.toLocaleString('en-US')} R$ (giảm 60% từ ${customBase.toLocaleString('en-US')} R$) • ${formatVnd(customPriceVnd)}`
+                : `${customBase.toLocaleString('en-US')} R$ (100% Robux lậu) • ${formatVnd(customPriceVnd)}`;
+        }
+
+        function renderOrderSummary() {
+            const baseRobux = getBaseRobuxAmount();
+            const receivedRobux = getActiveRobuxAmount();
+            const totalVnd = getCurrentTotalVnd();
+            const isGroup = storeState.deliveryMethod === 'group';
+
+            document.getElementById('summaryOrderPreviewCode').textContent = storeState.orderCode;
+            document.getElementById('summaryRobux').textContent = isGroup
+                ? formatRobux(receivedRobux)
+                : `${formatRobux(receivedRobux)} (gốc ${baseRobux.toLocaleString('en-US')} R$, -60%)`;
+            document.getElementById('summaryMethod').textContent = isGroup ? 'Robux lậu' : 'Robux 1s';
+            document.getElementById('summaryEta').textContent = isGroup ? 'Nhận 100% Robux lậu' : 'Nhận 40% Robux (-60%)';
+            document.getElementById('summaryTotalVnd').textContent = formatVnd(totalVnd);
+
+            document.getElementById('methodGroupBtn').classList.toggle('method-selected', isGroup);
+            document.getElementById('methodGamepassBtn').classList.toggle('method-selected', !isGroup);
+        }
+
+        function renderScratchCardControls() {
+            const carrierGrid = document.getElementById('cardCarrierGrid');
+            const denomGrid = document.getElementById('cardDenomGrid');
+            if (!carrierGrid || !denomGrid) return;
+
+            carrierGrid.innerHTML = CARD_CARRIERS.map(c => {
+                const active = storeState.cardCarrier === c.id;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCardCarrier('${c.id}')"
+                        class="py-2 px-2 rounded-xl border text-[11px] font-extrabold transition-all text-center ${active ? 'bg-purple-500/20 border-purple-400 text-white shadow-[0_0_12px_rgba(157,78,221,0.22)]' : 'bg-[#090B10] border-white/10 text-slate-400 hover:text-white'}"
+                    >
+                        <span class="${c.badgeClass}">${escapeHtml(c.name)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            denomGrid.innerHTML = CARD_DENOMINATIONS.map(val => {
+                const active = Number(storeState.cardDenom) === val;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCardDenomination(${val})"
+                        class="py-2 px-1.5 rounded-xl border text-[11px] font-extrabold transition-all text-center ${active ? 'bg-cyan-400/15 border-cyan-400 text-cyan-200' : 'bg-[#090B10] border-white/10 text-slate-400 hover:text-white'}"
+                    >
+                        ${val.toLocaleString('vi-VN')}₫
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderCardConfirmationSheet() {
+            const sheet = document.getElementById('cardConfirmationSheet');
+            const order = storeState.submittedCardOrder;
+            if (!sheet) return;
+
+            if (!order) {
+                sheet.classList.add('hidden');
+                return;
+            }
+
+            sheet.classList.remove('hidden');
+            document.getElementById('confirmCardOrderCode').textContent = order.orderCode;
+            document.getElementById('confirmCardCodeVal').textContent = order.orderCode;
+            document.getElementById('confirmCardUserVal').textContent = order.usernameDisplay;
+            document.getElementById('confirmCardPackageVal').textContent = order.packageSummary;
+            document.getElementById('confirmCardCarrierVal').textContent = order.carrier;
+            document.getElementById('confirmCardDenomVal').textContent = formatVnd(order.denom);
+            document.getElementById('confirmCardPinVal').textContent = order.pin;
+            document.getElementById('confirmCardSerialVal').textContent = order.serial;
+            scheduleIconsRefresh();
+        }
+
+        function refreshAllUI() {
+            renderHeaderRate();
+            renderTicker();
+            renderAvatarPresetsAndPreview();
+            renderPackagesGrid();
+            renderOrderSummary();
+            renderScratchCardControls();
+            renderCardConfirmationSheet();
+            scheduleIconsRefresh();
+        }
+
+        // =====================================================================
+        // TƯƠNG TÁC NGƯỜI DÙNG
+        // =====================================================================
+        function handleUsernameInput(val) {
+            storeState.username = val;
+            renderAvatarPresetsAndPreview();
+        }
+
+        function selectAvatarPreset(id) {
+            storeState.customAvatarDataUrl = null;
+            storeState.presetId = id;
+            renderAvatarPresetsAndPreview();
+        }
+
+        function handleCustomAvatarUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                if (e.target && e.target.result) {
+                    storeState.customAvatarDataUrl = e.target.result;
+                    renderAvatarPresetsAndPreview();
+                    showToast('Đã cập nhật avatar xem trước');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function selectDeliveryMethod(method) {
+            storeState.deliveryMethod = method === 'gamepass' ? 'gamepass' : 'group';
+            renderHeaderRate();
+            renderPackagesGrid();
+            renderOrderSummary();
+            populateCheckoutModal();
+            scheduleIconsRefresh();
+        }
+
+        function selectPackage(pkgId) {
+            storeState.selectedPkgId = pkgId;
+            if (pkgId === 'pkg-custom') {
+                const input = document.getElementById('customRobuxInput');
+                if (input) input.focus();
+            }
+            renderHeaderRate();
+            renderPackagesGrid();
+            renderOrderSummary();
+            populateCheckoutModal();
+            scheduleIconsRefresh();
+        }
+
+        function handleCustomRobuxChange(val) {
+            const parsed = parseInt(val, 10);
+            storeState.customRobux = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(500000, parsed));
+            storeState.selectedPkgId = 'pkg-custom';
+            renderPackagesGrid();
+            renderOrderSummary();
+            populateCheckoutModal();
+            scheduleIconsRefresh();
+        }
+
+        // =====================================================================
+        // PHIẾU THANH TOÁN, CHUYỂN KHOẢN QR & THẺ CÀO
+        // =====================================================================
+        function generateRandomOrderCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = 'HKR';
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return '#' + code;
+        }
+
+        function regenerateOrderCode() {
+            storeState.orderCode = generateRandomOrderCode();
+            populateCheckoutModal();
+            renderOrderSummary();
+            showToast(`Đã tạo mã đơn mới ${storeState.orderCode}`);
+        }
+
+        function switchPaymentTab(tab) {
+            storeState.paymentTab = tab === 'card' ? 'card' : 'qr';
+            const isCard = storeState.paymentTab === 'card';
+
+            document.getElementById('paymentPanelQr').classList.toggle('hidden', isCard);
+            document.getElementById('paymentPanelCard').classList.toggle('hidden', !isCard);
+
+            const qrBtn = document.getElementById('payTabQrBtn');
+            const cardBtn = document.getElementById('payTabCardBtn');
+
+            if (isCard) {
+                cardBtn.className = 'py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-500/25 to-cyan-400/20 border border-purple-400/50 text-purple-100 flex items-center justify-center gap-2 transition-all';
+                qrBtn.className = 'py-2.5 px-3 rounded-xl border border-transparent text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all';
+            } else {
+                qrBtn.className = 'py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-400/20 to-purple-500/20 border border-cyan-400/45 text-cyan-200 flex items-center justify-center gap-2 transition-all';
+                cardBtn.className = 'py-2.5 px-3 rounded-xl border border-transparent text-slate-400 hover:text-white flex items-center justify-center gap-2 transition-all';
+            }
+
+            renderScratchCardControls();
+            renderCardConfirmationSheet();
+            populateCheckoutModal();
+            scheduleIconsRefresh();
+        }
+
+        function selectCardCarrier(carrierId) {
+            storeState.cardCarrier = carrierId;
+            renderScratchCardControls();
+        }
+
+        function selectCardDenomination(amount) {
+            storeState.cardDenom = Number(amount) || 20000;
+            renderScratchCardControls();
+        }
+
+        function handleScratchCardFieldChange() {
+            const pinEl = document.getElementById('scratchCardPinInput');
+            const serialEl = document.getElementById('scratchCardSerialInput');
+            storeState.cardPin = pinEl ? pinEl.value.trim() : '';
+            storeState.cardSerial = serialEl ? serialEl.value.trim() : '';
+            const alertBox = document.getElementById('cardFormAlertBox');
+            if (alertBox && (storeState.cardPin || storeState.cardSerial)) {
+                alertBox.classList.add('hidden');
+            }
+        }
+
+        function handleQrFileUpload(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const imgEl = document.getElementById('qrCardImage');
+                const phEl = document.getElementById('qrCardPlaceholder');
+                if (imgEl && e.target && e.target.result) {
+                    imgEl.src = e.target.result;
+                    imgEl.classList.remove('hidden');
+                    if (phEl) phEl.classList.add('hidden');
+                    showToast('Đã gắn ảnh QR sắc nét vào phiếu thanh toán');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function populateCheckoutModal() {
+            const cleanUser = (storeState.username || '').trim().replace(/^@+/, '');
+            const displayAccountText = cleanUser ? '@' + cleanUser : 'Nhập tên tài khoản của bạn';
+            const memoUserPart = cleanUser || 'Nhap_ten_tai_khoan_cua_ban';
+            const baseRobux = getBaseRobuxAmount();
+            const robux = getActiveRobuxAmount();
+            const totalVnd = getCurrentTotalVnd();
+            const is1s = storeState.deliveryMethod === 'gamepass';
+            const methodLabel = is1s ? 'Robux 1s' : 'Robux lậu';
+            const syntax = `${storeState.orderCode.replace('#', '')} ${memoUserPart}`;
+
+            document.getElementById('modalOrderCode').textContent = storeState.orderCode;
+            document.getElementById('modalUsername').textContent = displayAccountText;
+            document.getElementById('modalRobux').textContent = is1s
+                ? `${formatRobux(robux)} (-60%)`
+                : formatRobux(robux);
+            document.getElementById('modalMethod').textContent = methodLabel;
+            document.getElementById('modalAmountVnd').textContent = formatVnd(totalVnd);
+            document.getElementById('transferSyntaxInput').value = syntax;
+
+            const receiptLines = [
+                '=== ĐƠN NẠP ROBUX - HakuruROBUX ===',
+                `Mã đơn: ${storeState.orderCode}`,
+                `Tài khoản Roblox: ${displayAccountText}`,
+                is1s
+                    ? `Robux nhận về: ${robux.toLocaleString('en-US')} Robux (giảm 60% từ ${baseRobux.toLocaleString('en-US')} R$)`
+                    : `Robux nhận về: ${robux.toLocaleString('en-US')} Robux (100%)`,
+                `Hình thức giao: ${methodLabel}`,
+                `Giá gói VNĐ: ${formatVnd(totalVnd)}`,
+                `Thanh toán: Chuyển khoản QR (${BANK_INFO.bankName})`,
+                `Người nhận: ${BANK_INFO.bankHolder} (${BANK_INFO.bankAcc})`,
+                `Nội dung CK: ${syntax}`,
+                'Lưu ý: Nhập sai hoặc thiếu nội dung chuyển khoản sẽ bị mất tiền.',
+                `Gửi bill cho Admin tại TikTok: ${TIKTOK_PROFILE_URL}`
+            ];
+            document.getElementById('orderReceiptTextarea').value = receiptLines.join('\n');
+        }
+
+        function openCheckoutModal(defaultTab) {
+            const robux = getActiveRobuxAmount();
+            if (robux < 1) {
+                showToast('Vui lòng chọn gói hoặc nhập số Robux hợp lệ');
+                return;
+            }
+            storeState.orderCode = generateRandomOrderCode();
+            renderOrderSummary();
+            switchPaymentTab(defaultTab || storeState.paymentTab || 'qr');
+
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            scheduleIconsRefresh();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitScratchCardOrder() {
+            const pinEl = document.getElementById('scratchCardPinInput');
+            const serialEl = document.getElementById('scratchCardSerialInput');
+            const pinVal = pinEl ? pinEl.value.trim() : '';
+            const serialVal = serialEl ? serialEl.value.trim() : '';
+            const alertBox = document.getElementById('cardFormAlertBox');
+            const alertText = document.getElementById('cardFormAlertText');
+
+            if (!pinVal || !serialVal) {
+                if (alertBox && alertText) {
+                    alertText.textContent = !pinVal && !serialVal
+                        ? 'Vui lòng nhập Mã thẻ và Số Seri trước khi bấm Nhận đơn.'
+                        : (!pinVal ? 'Vui lòng nhập Mã thẻ trước khi bấm Nhận đơn.' : 'Vui lòng nhập Số Seri trước khi bấm Nhận đơn.');
+                    alertBox.classList.remove('hidden');
+                    scheduleIconsRefresh();
+                }
+                showToast('Vui lòng nhập đầy đủ Mã thẻ và Số Seri');
+                return;
+            }
+
+            if (alertBox) {
+                alertBox.classList.add('hidden');
+            }
+
+            const newCode = generateRandomOrderCode();
+            storeState.orderCode = newCode;
+            storeState.cardPin = pinVal;
+            storeState.cardSerial = serialVal;
+
+            const cleanUser = (storeState.username || '').trim().replace(/^@+/, '');
+            const usernameDisplay = cleanUser ? '@' + cleanUser : 'Nhập tên tài khoản của bạn';
+            const baseRobux = getBaseRobuxAmount();
+            const receivedRobux = getActiveRobuxAmount();
+            const totalVnd = getCurrentTotalVnd();
+            const is1s = storeState.deliveryMethod === 'gamepass';
+            const methodLabel = is1s ? 'Robux 1s' : 'Robux lậu';
+
+            const packageSummary = is1s
+                ? `${receivedRobux.toLocaleString('en-US')} Robux (gốc ${baseRobux.toLocaleString('en-US')} R$, -60%) • ${methodLabel} • ${formatVnd(totalVnd)}`
+                : `${receivedRobux.toLocaleString('en-US')} Robux • ${methodLabel} • ${formatVnd(totalVnd)}`;
+
+            storeState.submittedCardOrder = {
+                orderCode: newCode,
+                usernameDisplay,
+                packageSummary,
+                carrier: storeState.cardCarrier,
+                denom: Number(storeState.cardDenom) || 20000,
+                pin: pinVal,
+                serial: serialVal
+            };
+
+            document.getElementById('modalOrderCode').textContent = newCode;
+            document.getElementById('summaryOrderPreviewCode').textContent = newCode;
+
+            storeState.recentOrders.unshift({
+                user: cleanUser || 'Khach_TheCao',
+                robux: receivedRobux,
+                method: `${methodLabel} • Thẻ ${storeState.cardCarrier}`,
+                time: 'Vừa xong'
+            });
+            if (storeState.recentOrders.length > 8) {
+                storeState.recentOrders.pop();
+            }
+
+            renderTicker();
+            renderCardConfirmationSheet();
+            showToast(`Đã nhận đơn thẻ cào ${newCode} — Chụp màn hình đơn gửi Admin!`);
+        }
+
+        function buildCardConfirmationText() {
+            const o = storeState.submittedCardOrder;
+            if (!o) return '';
+            return [
+                '=== ĐƠN THẺ CÀO - HakuruROBUX ===',
+                `Mã đơn: ${o.orderCode}`,
+                `Tên tài khoản Roblox: ${o.usernameDisplay}`,
+                `Gói Robux & Hình thức giao: ${o.packageSummary}`,
+                `Loại thẻ: ${o.carrier}`,
+                `Mệnh giá thẻ: ${formatVnd(o.denom)}`,
+                `Mã thẻ: ${o.pin}`,
+                `Số Seri: ${o.serial}`,
+                'Ghi chú: Chụp màn hình đơn này gửi cho Admin kiểm tra.',
+                `Link TikTok Admin: ${TIKTOK_PROFILE_URL}`
+            ].join('\n');
+        }
+
+        function copyCardConfirmationSheet() {
+            const text = buildCardConfirmationText();
+            if (!text) return;
+            copyTextValue(text, 'Đã sao chép thông tin đơn thẻ cào!');
+        }
+
+        function confirmQrSimulatedOrder() {
+            const cleanUser = (storeState.username || '').trim().replace(/^@+/, '') || 'Khach_Moi';
+            const robux = getActiveRobuxAmount();
+            const totalVnd = getCurrentTotalVnd();
+            const methodShort = storeState.deliveryMethod === 'group' ? 'Robux lậu' : 'Robux 1s';
+
+            storeState.recentOrders.unshift({
+                user: cleanUser,
+                robux,
+                method: methodShort,
+                time: 'Vừa xong'
+            });
+            if (storeState.recentOrders.length > 8) {
+                storeState.recentOrders.pop();
+            }
+
+            renderBuyerNotification({
+                user: cleanUser,
+                robux,
+                method: methodShort,
+                amountVnd: totalVnd,
+                time: 'Vừa xong'
+            });
+
+            storeState.orderCode = generateRandomOrderCode();
+            renderTicker();
+            renderOrderSummary();
+            closeCheckoutModal();
+            showToast(`Đã ghi nhận đơn cho @${cleanUser} — Hãy chụp bill gửi qua TikTok`);
+        }
+
+        function copyTransferSyntax() {
+            const syntax = document.getElementById('transferSyntaxInput').value;
+            copyTextValue(syntax, 'Đã sao chép nội dung chuyển khoản!');
+        }
+
+        function copyOrderReceipt() {
+            const text = document.getElementById('orderReceiptTextarea').value;
+            copyTextValue(text, 'Đã sao chép biên lai đơn hàng!');
+        }
+
+        // =====================================================================
+        // THÔNG BÁO GIẢ LẬP NGƯỜI NẠP TỰ ĐỘNG MỖI 2 GIÂY
+        // =====================================================================
+        const BUYER_NOTIFICATION_POOL = [
+            { user: 'GiaBao_RBL', robux: 1200, method: 'Robux lậu', amountVnd: 50000, time: 'Vừa xong' },
+            { user: 'NgocHanh_2k12', robux: 480, method: 'Robux 1s', amountVnd: 50000, time: '2 giây trước' },
+            { user: 'HoangPhuc_VN', robux: 2200, method: 'Robux lậu', amountVnd: 100000, time: 'Vừa xong' },
+            { user: 'ThanhThao_Cute', robux: 880, method: 'Robux 1s', amountVnd: 100000, time: '3 giây trước' },
+            { user: 'QuocDat_Blox', robux: 4400, method: 'Robux lậu', amountVnd: 200000, time: 'Vừa xong' },
+            { user: 'KhanhNgan_99', robux: 650, method: 'Robux lậu', amountVnd: 20000, time: '2 giây trước' },
+            { user: 'DuyKhang_Pro', robux: 1760, method: 'Robux 1s', amountVnd: 200000, time: 'Vừa xong' },
+            { user: 'MaiAnh_Roblox', robux: 8800, method: 'Robux lậu', amountVnd: 500000, time: '4 giây trước' },
+            { user: 'NhatMinh_YT', robux: 3520, method: 'Robux 1s', amountVnd: 500000, time: 'Vừa xong' },
+            { user: 'ThuyTien_Gaming', robux: 1200, method: 'Robux lậu', amountVnd: 50000, time: '2 giây trước' }
+        ];
+
+        let buyerIndex = 0;
+        let buyerTimer = null;
+        let isBuyerFeedPaused = false;
+
+        function renderBuyerNotification(item) {
+            if (!item) return;
+            const card = document.getElementById('buyerAlertCard');
+            const userEl = document.getElementById('buyerAlertUser');
+            const timeEl = document.getElementById('buyerAlertTime');
+            const robuxEl = document.getElementById('buyerAlertRobux');
+            const methodEl = document.getElementById('buyerAlertMethod');
+            const amountEl = document.getElementById('buyerAlertAmount');
+
+            if (!card || !userEl || !timeEl || !robuxEl || !methodEl || !amountEl) return;
+
+            userEl.textContent = '@' + String(item.user || 'Player').replace(/^@+/, '');
+            timeEl.textContent = `• ${item.time || 'Vừa xong'}`;
+            robuxEl.textContent = `${Number(item.robux || 0).toLocaleString('en-US')} Robux`;
+            methodEl.textContent = item.method || 'Robux lậu';
+            amountEl.textContent = formatVnd(item.amountVnd || 20000);
+
+            card.classList.remove('buyer-toast-enter');
+            void card.offsetWidth;
+            card.classList.add('buyer-toast-enter');
+        }
+
+        function cycleNextBuyerNotification() {
+            const next = BUYER_NOTIFICATION_POOL[buyerIndex % BUYER_NOTIFICATION_POOL.length];
+            buyerIndex = (buyerIndex + 1) % BUYER_NOTIFICATION_POOL.length;
+            renderBuyerNotification(next);
+        }
+
+        function updateBuyerFeedButton() {
+            const label = document.getElementById('toggleBuyerFeedLabel');
+            const icon = document.getElementById('toggleBuyerFeedIcon');
+            if (label) label.textContent = isBuyerFeedPaused ? 'Đã tạm dừng' : 'Tự động 2s';
+            if (icon) {
+                icon.setAttribute('data-lucide', isBuyerFeedPaused ? 'play' : 'pause');
+                scheduleIconsRefresh();
+            }
+        }
+
+        function startBuyerNotificationLoop() {
+            if (buyerTimer) clearInterval(buyerTimer);
+            isBuyerFeedPaused = false;
+            updateBuyerFeedButton();
+            buyerTimer = setInterval(() => {
+                if (!isBuyerFeedPaused) {
+                    cycleNextBuyerNotification();
+                }
+            }, 2000);
+        }
+
+        function toggleBuyerNotificationFeed() {
+            isBuyerFeedPaused = !isBuyerFeedPaused;
+            if (!isBuyerFeedPaused) {
+                cycleNextBuyerNotification();
+            }
+            updateBuyerFeedButton();
+            showToast(isBuyerFeedPaused ? 'Đã tạm dừng thông báo người nạp' : 'Đang bật thông báo người nạp mỗi 2s');
+        }
+
+        // =====================================================================
+        // SAO CHÉP, TOAST & KHỞI TẠO
+        // =====================================================================
+        function copyTextValue(text, successMsg) {
+            try {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast(successMsg || 'Đã sao chép!');
+            } catch (err) {
+                showToast('Không thể sao chép tự động');
+            }
+        }
+
+        let toastTimeout = null;
+        function showToast(message) {
+            const banner = document.getElementById('toastBanner');
+            document.getElementById('toastMessage').textContent = message;
+            banner.classList.remove('opacity-0', 'translate-y-2');
+            banner.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('opacity-0', 'translate-y-2');
+                banner.classList.remove('opacity-100', 'translate-y-0');
+            }, 2200);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeCheckoutModal();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('robloxUsernameInput').value = storeState.username;
+            document.getElementById('customRobuxInput').value = storeState.customRobux;
+            refreshAllUI();
+            cycleNextBuyerNotification();
+            startBuyerNotificationLoop();
+        });
+    </script>
+</body>
+</html>
