@@ -11,7 +11,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
-        // Cấu hình bảng màu tối #07080C với điểm nhấn Neon Cyan (#00F0FF) và Neon Purple (#9D4EDD)
+        // Cấu hình bảng màu nền tối #07080C kết hợp điểm nhấn Cyan #00F0FF và Tím #9D4EDD
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -32,7 +32,7 @@
     </script>
 
     <style>
-        /* Thiết lập nền tối, chống tràn ngang và tối ưu tương tác chạm */
+        /* Thiết lập nền tối, chống tràn ngang và hỗ trợ cảm ứng mượt mà */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -113,6 +113,7 @@
             animation: buyerSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
+        /* Giữ độ sắc nét cho ảnh QR khi tải lên để tránh làm mờ hoặc sai lệch điểm ảnh */
         .qr-crisp-img {
             image-rendering: -moz-crisp-edges;
             image-rendering: -webkit-crisp-edges;
@@ -123,11 +124,11 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-cyan-400/30 selection:text-cyan-200">
 
-    <!-- 1. HEADER (Không có nút Cài đặt / chỉnh sửa / xuất mã) -->
+    <!-- 1. HEADER -->
     <header class="sticky top-0 z-30 glass-card border-b border-white/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex items-center justify-between gap-2.5 flex-wrap">
             <!-- Logo Thương Hiệu HakuruROBUX -->
-            <a href="#" class="flex items-center gap-2.5 min-w-0 group">
+            <a href="#" class="flex items-center gap-2.5 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 p-[1.5px] shrink-0 shadow-[0_0_16px_rgba(0,240,255,0.28)]">
                     <div class="w-full h-full rounded-[10.5px] bg-[#0B0D14] flex items-center justify-center">
                         <svg class="w-5 h-5 text-cyan-300" viewBox="0 0 24 24" fill="none">
@@ -141,22 +142,22 @@
                         HakuruROBUX
                     </div>
                     <div class="text-[10px] font-semibold uppercase tracking-widest text-cyan-400/90 hidden sm:block">
-                        Robux Top-Up • Instant Flow
+                        Robux Top-Up • Gói Cố Định
                     </div>
                 </div>
             </a>
 
-            <!-- Huy Hiệu Trạng Thái & Rate Tham Khảo -->
+            <!-- Huy Hiệu Trạng Thái & Rate Động Từ Các Gói Đang Mở -->
             <div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
                 <span class="text-slate-300 font-medium">Trạng thái:</span>
                 <span class="text-emerald-400 font-bold">Đang hoạt động</span>
                 <span class="text-white/15">|</span>
-                <span class="text-slate-400">Rate tham khảo:</span>
-                <span id="headerRateText" class="text-cyan-300 font-bold">~3,897đ / 100 R$</span>
+                <span class="text-slate-400">Rate:</span>
+                <span id="headerRateText" class="text-cyan-300 font-bold">~4,167đ / 100 R$</span>
             </div>
 
-            <!-- Nút Mở Tab Mới Trang TikTok Cá Nhân -->
+            <!-- Nút Mở Tab Mới Trang Cá Nhân TikTok -->
             <div class="flex items-center gap-2 shrink-0">
                 <a
                     href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV"
@@ -176,7 +177,7 @@
     <!-- DẢI ĐƠN HÀNG GẦN ĐÂY -->
     <div class="border-b border-white/[0.06] bg-[#0B0D13]/90 overflow-hidden">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-3">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold shrink-0 z-10 bg-[#0B0D13]">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-[11px] font-bold shrink-0 bg-[#0B0D13]">
                 <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 live-dot"></span>
                 ĐƠN GẦN ĐÂY
             </span>
@@ -186,7 +187,7 @@
         </div>
     </div>
 
-    <!-- THÔNG BÁO GIẢ LẬP NGƯỜI NẠP TỰ ĐỘNG MỖI 2 GIÂY -->
+    <!-- THÔNG BÁO NGƯỜI NẠP MÔ PHỎNG TỰ ĐỘNG ĐỔI MỖI 2 GIÂY -->
     <div class="border-b border-cyan-400/15 bg-gradient-to-r from-[#0B101B] via-[#101222] to-[#0C121D]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
             <div id="buyerAlertCard" class="buyer-toast-enter min-w-0 flex-1 flex items-center gap-2.5 rounded-xl bg-white/[0.035] border border-cyan-400/25 px-3 py-1.5 shadow-[0_0_24px_rgba(0,240,255,0.08)]">
@@ -236,17 +237,17 @@
                     Nạp Robux Nhanh Chóng — <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">HakuruROBUX</span>
                 </h1>
                 <p class="text-sm text-slate-400 mt-1.5 max-w-2xl">
-                    Nhập tên tài khoản Roblox, chọn gói Robux hoặc số lượng tùy chỉnh, chọn Robux lậu hoặc Robux 1s và thanh toán bằng chuyển khoản QR hoặc thẻ cào chỉ trong 3 bước.
+                    Nhập tên tài khoản Roblox, chọn gói Robux cố định, chọn Robux lậu hoặc Robux 1s và tạo phiếu thanh toán QR hoặc thẻ cào chỉ trong 3 bước.
                 </p>
             </div>
 
-            <!-- Trạng Thái & Rate Trên Điện Thoại -->
+            <!-- Trạng Thái & Rate Trên Mobile -->
             <div class="flex md:hidden items-center justify-between px-3.5 py-2 rounded-xl glass-card text-xs">
                 <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
                     <span>Đang hoạt động</span>
                 </span>
-                <span class="text-slate-400">Rate: <strong id="mobileRateText" class="text-cyan-300">~3,897đ / 100 R$</strong></span>
+                <span class="text-slate-400">Rate: <strong id="mobileRateText" class="text-cyan-300">~4,167đ / 100 R$</strong></span>
             </div>
         </section>
 
@@ -295,7 +296,7 @@
                                 </div>
                             </div>
 
-                            <!-- Avatar Mẫu & Tải Avatar Từ Máy -->
+                            <!-- Avatar Mẫu & Tải Ảnh Avatar Từ Máy -->
                             <div class="flex items-center justify-between gap-2 flex-wrap">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <span class="text-[11px] text-slate-400">Avatar mẫu:</span>
@@ -336,7 +337,7 @@
                 </section>
 
                 <!-- ========================================================= -->
-                <!-- BƯỚC 2: CHỌN GÓI ROBUX & HÌNH THỨC GIAO                    -->
+                <!-- BƯỚC 2: CHỌN HÌNH THỨC GIAO & GÓI ROBUX CỐ ĐỊNH           -->
                 <!-- ========================================================= -->
                 <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
                     <div class="flex items-center justify-between gap-2">
@@ -346,7 +347,7 @@
                             </span>
                             <div>
                                 <h2 class="text-base sm:text-lg font-extrabold text-white">Chọn Gói Robux & Hình Thức Giao</h2>
-                                <p class="text-xs text-slate-400">Giá VNĐ giữ nguyên — Robux 1s giảm 60% Robux nhận về (nhận 40%)</p>
+                                <p class="text-xs text-slate-400">Giá gói VNĐ giữ nguyên — Robux 1s giảm 60% Robux nhận về (nhận 40%)</p>
                             </div>
                         </div>
                     </div>
@@ -400,41 +401,10 @@
                         </div>
                     </div>
 
-                    <!-- Danh Sách 5 Gói Mặc Định + Ô Tùy Chỉnh -->
+                    <!-- Danh Sách Gói Robux Cố Định -->
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-2">Danh sách gói Robux</label>
+                        <label class="block text-xs font-bold text-slate-300 mb-2">Danh sách gói Robux cố định</label>
                         <div id="packagesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-                    </div>
-
-                    <!-- Ô Nhập Số Lượng Robux Tùy Chỉnh -->
-                    <div id="customAmountBox" class="rounded-xl bg-surface2/90 border border-white/10 p-3.5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <div class="text-xs font-extrabold text-white flex items-center gap-1.5">
-                                    <i data-lucide="calculator" class="w-3.5 h-3.5 text-cyan-400"></i>
-                                    <span>Số lượng Robux tùy chỉnh</span>
-                                </div>
-                                <p id="customRobuxHintText" class="text-[11px] text-slate-400 mt-0.5">
-                                    Nhập số Robux gốc (từ 10 đến 500,000 R$) • Robux 1s giảm 60% Robux (nhận 40%)
-                                </p>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <input
-                                    type="number"
-                                    id="customRobuxInput"
-                                    min="10"
-                                    max="500000"
-                                    value="2500"
-                                    oninput="handleCustomRobuxChange(this.value)"
-                                    class="w-32 px-3 py-2 rounded-xl bg-[#090B10] border border-white/15 focus:border-cyan-400 focus:outline-none text-sm font-extrabold text-cyan-300 text-right"
-                                >
-                                <span class="text-xs font-bold text-slate-400">R$</span>
-                            </div>
-                        </div>
-                        <div class="mt-2.5 pt-2.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                            <span class="text-slate-400">Robux thực nhận & giá tạm tính:</span>
-                            <span id="customReceivedValueText" class="font-extrabold text-cyan-300 text-right">2,500 R$ (100% Robux lậu) • 97.425₫</span>
-                        </div>
                     </div>
                 </section>
 
@@ -461,8 +431,12 @@
                             <span id="summaryUsername" class="font-bold text-white text-right truncate">Nhập tên tài khoản của bạn</span>
                         </div>
                         <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-400 shrink-0">Gói đã chọn:</span>
+                            <span id="summaryPackageName" class="font-bold text-slate-200 text-right truncate">1,200 Robux (50.000₫)</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2">
                             <span class="text-slate-400 shrink-0">Robux nhận về:</span>
-                            <span id="summaryRobux" class="font-extrabold text-cyan-300 text-sm text-right">650 R$</span>
+                            <span id="summaryRobux" class="font-extrabold text-cyan-300 text-sm text-right">1,200 R$</span>
                         </div>
                         <div class="flex items-center justify-between">
                             <span class="text-slate-400">Hình thức giao:</span>
@@ -477,7 +451,7 @@
                     <div class="flex items-baseline justify-between mb-4">
                         <span class="text-xs font-bold text-slate-300">Tổng thanh toán:</span>
                         <span id="summaryTotalVnd" class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">
-                            20.000₫
+                            50.000₫
                         </span>
                     </div>
 
@@ -493,7 +467,7 @@
                             <span>Hướng dẫn gửi bill cho Admin</span>
                         </div>
                         <p class="text-slate-300 leading-relaxed">
-                            Chụp màn hình <strong>bill chuyển khoản</strong> hoặc <strong>đơn thẻ cào đã nhận</strong> và truy cập trang TikTok cá nhân để gửi cho Admin check.
+                            Chụp màn hình <strong>bill chuyển khoản</strong> hoặc <strong>đơn thẻ cào đã nhận</strong> và truy cập trang TikTok cá nhân để gửi bill cho Admin check.
                         </p>
                         <a href="https://www.tiktok.com/@admincheck0?_r=1&_t=ZS-9Bp3FSfwJoV" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 font-bold">
                             <span>Mở trang TikTok (@admincheck0)</span>
@@ -525,7 +499,7 @@
                 </div>
                 <div>
                     <h2 class="text-base sm:text-lg font-extrabold text-white">Hướng Dẫn Gửi Bill & Câu Hỏi Thường Gặp</h2>
-                    <p class="text-xs text-slate-400">Giải thích Robux lậu, Robux 1s, thanh toán QR / thẻ cào và cách gửi bill</p>
+                    <p class="text-xs text-slate-400">Thông tin gói Robux cố định, Robux lậu / Robux 1s, thanh toán QR / thẻ cào và gửi bill</p>
                 </div>
             </div>
 
@@ -533,13 +507,13 @@
                 <div class="rounded-xl bg-surface2/80 border border-white/[0.07] p-4 space-y-1.5">
                     <div class="font-extrabold text-cyan-300 text-sm">1. Robux lậu & Robux 1s</div>
                     <p class="text-slate-300 leading-relaxed">
-                        <strong>Robux lậu</strong> nhận 100% Robux, giữ nguyên giá (nên nạp acc phụ và gift sang acc chính). <strong>Robux 1s</strong> giữ nguyên giá nhưng số Robux nhận về giảm 60% (nhân 0.4 làm tròn), an toàn để nạp acc chính.
+                        <strong>Robux lậu</strong> nhận 100% Robux của gói, giữ nguyên giá (nên nạp acc phụ và gift sang acc chính). <strong>Robux 1s</strong> giữ nguyên giá gói nhưng Robux nhận về giảm 60% (nhân 0.4 làm tròn), an toàn cho acc chính.
                     </p>
                 </div>
                 <div class="rounded-xl bg-surface2/80 border border-white/[0.07] p-4 space-y-1.5">
-                    <div class="font-extrabold text-rose-300 text-sm">2. Lưu ý chuyển khoản QR & Thẻ cào</div>
+                    <div class="font-extrabold text-rose-300 text-sm">2. Chuyển khoản QR & Thẻ cào</div>
                     <p class="text-slate-300 leading-relaxed">
-                        Chuyển khoản QR bắt buộc nhập <strong>đúng nội dung chuyển khoản</strong> (sai sẽ bị <strong>mất tiền</strong>). Với <strong>thẻ cào</strong>, chọn đúng loại thẻ và mệnh giá, nhập chính xác Mã thẻ & Số Seri rồi bấm <strong>Nhận đơn</strong>.
+                        Chuyển khoản QR bắt buộc nhập <strong>đúng nội dung chuyển khoản</strong> (sai sẽ bị <strong>mất tiền</strong>). Với <strong>thẻ cào</strong>, chọn loại thẻ và mệnh giá, nhập Mã thẻ & Số Seri rồi bấm <strong>Nhận đơn</strong>.
                     </p>
                 </div>
                 <div class="rounded-xl bg-surface2/80 border border-white/[0.07] p-4 space-y-1.5">
@@ -603,7 +577,7 @@
                 </div>
                 <div>
                     <div class="text-[10px] text-slate-400">Robux nhận về</div>
-                    <div id="modalRobux" class="font-extrabold text-cyan-300">650 R$</div>
+                    <div id="modalRobux" class="font-extrabold text-cyan-300">1,200 R$</div>
                 </div>
                 <div>
                     <div class="text-[10px] text-slate-400">Hình thức</div>
@@ -611,7 +585,7 @@
                 </div>
                 <div>
                     <div class="text-[10px] text-slate-400">Giá gói VNĐ</div>
-                    <div id="modalAmountVnd" class="font-black text-emerald-300">20.000₫</div>
+                    <div id="modalAmountVnd" class="font-black text-emerald-300">50.000₫</div>
                 </div>
             </div>
 
@@ -640,7 +614,7 @@
             <!-- PANEL 1: CHUYỂN KHOẢN QR -->
             <div id="paymentPanelQr" class="space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
-                    <!-- Thẻ QR Sắc Nét Có Huy Hiệu "TV" Ở Giữa & Chân Thẻ VIETQR | napas 247 -->
+                    <!-- Khung QR Thẻ Trắng Sắc Nét Kèm Huy Hiệu "TV" & Chân Thẻ "VIETQR | napas 247" -->
                     <div class="sm:col-span-5 flex flex-col items-center">
                         <div id="qrDisplayBox" class="w-44 rounded-2xl bg-white p-2.5 border border-pink-200/90 shadow-lg flex flex-col items-center justify-between text-slate-900 select-none">
                             <div class="relative w-full aspect-square rounded-xl bg-white flex flex-col justify-between overflow-hidden">
@@ -648,7 +622,7 @@
 
                                 <div id="qrCardPlaceholder" class="w-full h-full flex flex-col items-center justify-between py-2 px-1.5 text-center">
                                     <span class="text-[9.5px] font-extrabold text-slate-700 leading-tight">
-                                        Quét QR / Chuyển khoản
+                                        Tải QR gốc để quét
                                     </span>
                                     <div class="w-10 h-10 shrink-0" aria-hidden="true"></div>
                                     <span class="text-[9px] font-semibold text-slate-500 leading-tight">
@@ -685,7 +659,7 @@
                         </label>
                     </div>
 
-                    <!-- Thông Tin Người Nhận, Cú Pháp Chuyển Khoản & Cảnh Báo -->
+                    <!-- Thông Tin Người Nhận, Nội Dung Chuyển Khoản & Cảnh Báo Mất Tiền -->
                     <div class="sm:col-span-7 space-y-2.5 text-xs">
                         <div class="rounded-xl bg-surface2 p-3 border border-white/[0.07] space-y-1.5">
                             <div class="flex justify-between gap-2">
@@ -718,7 +692,7 @@
                                     Copy
                                 </button>
                             </div>
-                            <!-- Cảnh báo nhập sai nội dung chuyển khoản sẽ mất tiền -->
+                            <!-- Cảnh báo nổi bật: Nhập sai nội dung chuyển khoản sẽ bị mất tiền -->
                             <div class="mt-2 rounded-xl bg-rose-500/12 border border-rose-500/35 px-3 py-2 text-[11px] text-rose-200 font-semibold flex items-start gap-2">
                                 <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
                                 <span>
@@ -746,7 +720,7 @@
                     </a>
                 </div>
 
-                <!-- Biên Lai Chuyển Khoản -->
+                <!-- Biên Lai Đơn Hàng -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <label for="orderReceiptTextarea" class="text-xs font-bold text-slate-300">
@@ -788,19 +762,19 @@
                         </p>
                     </div>
 
-                    <!-- Chọn Loại Thẻ -->
+                    <!-- 1. Chọn Loại Thẻ -->
                     <div>
                         <label class="block text-[11px] font-bold text-slate-300 mb-1.5">1. Chọn loại thẻ</label>
                         <div id="cardCarrierGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-2"></div>
                     </div>
 
-                    <!-- Chọn Mệnh Giá Thẻ -->
+                    <!-- 2. Chọn Mệnh Giá Thẻ -->
                     <div>
                         <label class="block text-[11px] font-bold text-slate-300 mb-1.5">2. Chọn mệnh giá thẻ</label>
                         <div id="cardDenomGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
                     </div>
 
-                    <!-- Nhập Mã Thẻ & Số Seri -->
+                    <!-- 3 & 4. Nhập Mã Thẻ & Số Seri -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label for="scratchCardPinInput" class="block text-[11px] font-bold text-slate-300 mb-1">
@@ -828,7 +802,7 @@
                         </div>
                     </div>
 
-                    <!-- Thông Báo Lỗi / Trạng Thái Nhập Liệu Thẻ Cào -->
+                    <!-- Cảnh Báo Kiểm Tra Nhập Liệu Thẻ Cào -->
                     <div id="cardFormAlertBox" class="hidden rounded-xl bg-rose-500/12 border border-rose-500/35 px-3 py-2 text-[11px] text-rose-200 font-semibold flex items-start gap-2">
                         <i data-lucide="alert-circle" class="w-4 h-4 text-rose-400 shrink-0 mt-0.5"></i>
                         <span id="cardFormAlertText">Vui lòng nhập đầy đủ Mã thẻ và Số Seri.</span>
@@ -868,7 +842,6 @@
                         </span>
                     </div>
 
-                    <!-- Các Trường Chi Tiết: Mã đơn, Tên tài khoản Roblox, Gói Robux & Hình thức, Loại thẻ, Mệnh giá thẻ, Mã thẻ, Số Seri -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                         <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
                             <div class="text-[10px] text-slate-400">Mã đơn</div>
@@ -880,14 +853,14 @@
                         </div>
                         <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5 sm:col-span-2">
                             <div class="text-[10px] text-slate-400">Gói Robux & Hình thức giao</div>
-                            <div id="confirmCardPackageVal" class="font-extrabold text-purple-200 mt-0.5">650 Robux • Robux lậu (Giá gói: 20.000₫)</div>
+                            <div id="confirmCardPackageVal" class="font-extrabold text-purple-200 mt-0.5">1,200 Robux • Robux lậu (Giá gói: 50.000₫)</div>
                         </div>
                         <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
                             <div class="text-[10px] text-slate-400">Loại thẻ</div>
                             <div id="confirmCardCarrierVal" class="font-extrabold text-white mt-0.5">Viettel</div>
                         </div>
                         <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
-                            <div class="text-[10px] text-slate-400">Mệnh giá thẻ</div>
+                            <div class="text-[10px] text-slate-400">Giá / Mệnh giá thẻ</div>
                             <div id="confirmCardDenomVal" class="font-black text-emerald-300 mt-0.5">20.000₫</div>
                         </div>
                         <div class="rounded-xl bg-[#090B10]/90 border border-white/[0.08] p-2.5">
@@ -900,7 +873,7 @@
                         </div>
                     </div>
 
-                    <!-- Ghi Chú Bắt Buộc Chụp Đơn Này Gửi Cho Admin + Link TikTok Nhấp Vào -->
+                    <!-- Ghi Chú Chụp Đơn Này Gửi Cho Admin + Link TikTok Nhấp Vào -->
                     <div class="rounded-xl bg-amber-500/12 border border-amber-400/40 p-3 space-y-2">
                         <div class="flex items-start gap-2 text-amber-200 font-bold text-xs leading-snug">
                             <i data-lucide="camera" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
@@ -960,14 +933,13 @@
         };
         const ROBUX_1S_MULTIPLIER = 0.4; // Robux 1s giảm 60% Robux nhận về (nhận 40% làm tròn), giữ nguyên giá VNĐ
 
-        // 5 gói mặc định theo đúng bảng giá HakuruROBUX + 1 thẻ Tùy chỉnh
+        // Danh sách gói Robux cố định: gói 20.000₫ đánh dấu "Đã hết" và vô hiệu hóa
         const PACKAGES = [
-            { id: 'pkg-650', robux: 650, priceVnd: 20000, tag: '20k • Gói Cơ Bản', hot: false, isCustom: false },
-            { id: 'pkg-1200', robux: 1200, priceVnd: 50000, tag: '50k • Phổ Biến', hot: true, isCustom: false },
-            { id: 'pkg-2200', robux: 2200, priceVnd: 100000, tag: '100k • Siêu Hời', hot: true, isCustom: false },
-            { id: 'pkg-4400', robux: 4400, priceVnd: 200000, tag: '200k • Tiết Kiệm Lớn', hot: false, isCustom: false },
-            { id: 'pkg-8800', robux: 8800, priceVnd: 500000, tag: '500k • Gói VIP', hot: true, isCustom: false },
-            { id: 'pkg-custom', robux: null, priceVnd: null, tag: 'Nhập R$ bất kỳ', hot: false, isCustom: true }
+            { id: 'pkg-650', robux: 650, priceVnd: 20000, tag: '20k • Gói Cơ Bản', hot: false, soldOut: true },
+            { id: 'pkg-1200', robux: 1200, priceVnd: 50000, tag: '50k • Phổ Biến', hot: true, soldOut: false },
+            { id: 'pkg-2200', robux: 2200, priceVnd: 100000, tag: '100k • Siêu Hời', hot: true, soldOut: false },
+            { id: 'pkg-4400', robux: 4400, priceVnd: 200000, tag: '200k • Tiết Kiệm Lớn', hot: false, soldOut: false },
+            { id: 'pkg-8800', robux: 8800, priceVnd: 500000, tag: '500k • Gói VIP', hot: true, soldOut: false }
         ];
 
         const AVATAR_PRESETS = [
@@ -991,8 +963,7 @@
             username: '',
             presetId: 'cyan',
             customAvatarDataUrl: null,
-            selectedPkgId: 'pkg-650',
-            customRobux: 2500,
+            selectedPkgId: 'pkg-1200', // Mặc định chọn gói 50.000₫ vì gói 20.000₫ đã hết
             deliveryMethod: 'group', // 'group' = Robux lậu, 'gamepass' = Robux 1s
             paymentTab: 'qr', // 'qr' = Chuyển khoản QR, 'card' = Thẻ cào
             cardCarrier: 'Viettel',
@@ -1005,13 +976,13 @@
                 { user: 'MinhKhang_RBL', robux: 1200, method: 'Robux lậu', time: '1 phút trước' },
                 { user: 'BaoTram2011', robux: 480, method: 'Robux 1s', time: '3 phút trước' },
                 { user: 'KhanhVy_Pro', robux: 4400, method: 'Robux lậu', time: '6 phút trước' },
-                { user: 'TuanAnh_YT', robux: 650, method: 'Robux lậu', time: '9 phút trước' },
+                { user: 'TuanAnh_YT', robux: 1200, method: 'Robux lậu', time: '9 phút trước' },
                 { user: 'HuyenMy_Roblox', robux: 880, method: 'Robux 1s', time: '12 phút trước' }
             ]
         };
 
         // =====================================================================
-        // ĐỊNH DẠNG & TÍNH TOÁN GIÁ
+        // ĐỊNH DẠNG & TÍNH TOÁN CHO CÁC GÓI CỐ ĐỊNH
         // =====================================================================
         function formatVnd(amount) {
             return Math.max(0, Math.round(Number(amount) || 0)).toLocaleString('vi-VN') + '₫';
@@ -1019,6 +990,18 @@
 
         function formatRobux(num) {
             return Math.max(0, Math.round(Number(num) || 0)).toLocaleString('en-US') + ' R$';
+        }
+
+        function getActivePackages() {
+            return PACKAGES.filter(p => !p.soldOut && p.robux > 0 && p.priceVnd > 0);
+        }
+
+        function getSelectedPackage() {
+            const found = PACKAGES.find(p => p.id === storeState.selectedPkgId);
+            if (found && !found.soldOut) return found;
+            const fallback = getActivePackages()[0] || PACKAGES[1] || PACKAGES[0];
+            storeState.selectedPkgId = fallback.id;
+            return fallback;
         }
 
         function getReceivedRobuxForMethod(baseRobux, methodOverride) {
@@ -1030,48 +1013,27 @@
             return raw;
         }
 
-        function getBaseRatePer100() {
-            const fixedPkgs = PACKAGES.filter(p => !p.isCustom && p.robux > 0 && p.priceVnd > 0);
-            const sumRate = fixedPkgs.reduce((acc, p) => acc + ((p.priceVnd / p.robux) * 100), 0);
-            return sumRate / fixedPkgs.length;
-        }
-
-        function getUnitRatePer100() {
-            const selected = PACKAGES.find(p => p.id === storeState.selectedPkgId);
-            if (selected && !selected.isCustom && selected.robux > 0 && selected.priceVnd > 0) {
-                return Math.round((selected.priceVnd / selected.robux) * 100);
-            }
-            return Math.round(getBaseRatePer100());
+        function getDynamicRatePer100() {
+            const active = getActivePackages();
+            const pool = active.length > 0 ? active : PACKAGES.filter(p => p.robux > 0 && p.priceVnd > 0);
+            const avgRate = pool.reduce((sum, p) => sum + ((p.priceVnd / p.robux) * 100), 0) / pool.length;
+            return Math.round(avgRate);
         }
 
         function getBaseRobuxAmount() {
-            const pkg = PACKAGES.find(p => p.id === storeState.selectedPkgId);
-            if (pkg && pkg.isCustom) {
-                return Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
-            }
-            return pkg && pkg.robux ? pkg.robux : 650;
+            return Number(getSelectedPackage().robux) || 1200;
         }
 
         function getActiveRobuxAmount() {
             return getReceivedRobuxForMethod(getBaseRobuxAmount(), storeState.deliveryMethod);
         }
 
-        function getPackagePriceVnd(pkg) {
-            if (!pkg) return 20000;
-            if (pkg.isCustom) {
-                const robux = Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
-                return Math.round((robux / 100) * getBaseRatePer100());
-            }
-            return Math.round(Number(pkg.priceVnd) || 0);
-        }
-
         function getCurrentTotalVnd() {
-            const pkg = PACKAGES.find(p => p.id === storeState.selectedPkgId) || PACKAGES[0];
-            return getPackagePriceVnd(pkg);
+            return Number(getSelectedPackage().priceVnd) || 50000;
         }
 
         // =====================================================================
-        // RENDER GIAO DIỆN AN TOÀN
+        // RENDER GIAO DIỆN
         // =====================================================================
         let iconTimer = null;
         function scheduleIconsRefresh() {
@@ -1085,7 +1047,7 @@
         }
 
         function renderHeaderRate() {
-            const rateText = `~${getUnitRatePer100().toLocaleString('vi-VN')}đ / 100 R$`;
+            const rateText = `~${getDynamicRatePer100().toLocaleString('vi-VN')}đ / 100 R$`;
             const headerEl = document.getElementById('headerRateText');
             const mobileEl = document.getElementById('mobileRateText');
             if (headerEl) headerEl.textContent = rateText;
@@ -1134,52 +1096,58 @@
             }
 
             const cleanName = (storeState.username || '').trim().replace(/^@+/, '');
-            const displayAccountText = cleanName || 'Nhập tên tài khoản của bạn';
-            document.getElementById('previewDisplayName').textContent = displayAccountText;
-            document.getElementById('previewHandle').textContent = cleanName ? '@' + cleanName : 'Nhập tên tài khoản của bạn';
-            document.getElementById('summaryUsername').textContent = cleanName ? '@' + cleanName : 'Nhập tên tài khoản của bạn';
+            const fallbackText = 'Nhập tên tài khoản của bạn';
+            document.getElementById('previewDisplayName').textContent = cleanName || fallbackText;
+            document.getElementById('previewHandle').textContent = cleanName ? '@' + cleanName : fallbackText;
+            document.getElementById('summaryUsername').textContent = cleanName ? '@' + cleanName : fallbackText;
         }
 
         function renderPackagesGrid() {
+            const selectedPkg = getSelectedPackage();
             const grid = document.getElementById('packagesGrid');
             const is1s = storeState.deliveryMethod === 'gamepass';
 
             grid.innerHTML = PACKAGES.map(pkg => {
-                const isSelected = pkg.id === storeState.selectedPkgId;
-                const priceText = formatVnd(getPackagePriceVnd(pkg));
+                const isSoldOut = Boolean(pkg.soldOut);
+                const isSelected = !isSoldOut && pkg.id === selectedPkg.id;
+                const priceText = formatVnd(pkg.priceVnd);
                 const baseRobux = Number(pkg.robux) || 0;
                 const receivedRobux = getReceivedRobuxForMethod(baseRobux, storeState.deliveryMethod);
 
-                let robuxLabel = 'Tùy chỉnh';
-                let subLabel = pkg.tag;
-                let extraRobuxNote = '';
+                const robuxLabel = is1s
+                    ? `${receivedRobux.toLocaleString('en-US')} Robux`
+                    : `${baseRobux.toLocaleString('en-US')} Robux`;
+                const extraRobuxNote = is1s ? `Gốc ${baseRobux.toLocaleString('en-US')} R$ (-60%)` : '';
+                const subLabel = is1s
+                    ? `${pkg.tag} • Robux 1s (Nhận 40%)`
+                    : `${pkg.tag} • Robux lậu (100%)`;
 
-                if (!pkg.isCustom) {
-                    if (is1s) {
-                        robuxLabel = `${receivedRobux.toLocaleString('en-US')} Robux`;
-                        extraRobuxNote = `Gốc ${baseRobux.toLocaleString('en-US')} R$ (-60%)`;
-                        subLabel = `${pkg.tag} • Robux 1s (Nhận 40%)`;
-                    } else {
-                        robuxLabel = `${baseRobux.toLocaleString('en-US')} Robux`;
-                        subLabel = `${pkg.tag} • Robux lậu (100%)`;
-                    }
-                } else {
-                    const customBaseVal = Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
-                    const customRecvVal = getReceivedRobuxForMethod(customBaseVal, storeState.deliveryMethod);
-                    if (is1s) {
-                        robuxLabel = `${customRecvVal.toLocaleString('en-US')} R$ (1s)`;
-                        extraRobuxNote = `Gốc ${customBaseVal.toLocaleString('en-US')} R$ (-60%)`;
-                        subLabel = 'Tùy chỉnh • Robux 1s (Nhận 40%)';
-                    } else {
-                        robuxLabel = 'Tùy chỉnh';
-                        extraRobuxNote = `${customBaseVal.toLocaleString('en-US')} R$ gốc`;
-                        subLabel = pkg.tag;
-                    }
+                if (isSoldOut) {
+                    return `
+                        <button type="button" disabled aria-disabled="true" onclick="handleSoldOutPackageClick()" class="relative rounded-xl bg-surface2/55 border border-rose-500/25 p-3 text-left flex flex-col justify-between min-h-[106px] opacity-60 cursor-not-allowed select-none">
+                            <span class="absolute -top-2 right-2 px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/45 text-rose-300 text-[9px] font-black uppercase tracking-wider">
+                                Đã hết
+                            </span>
+                            <div class="flex items-start justify-between gap-1">
+                                <div>
+                                    <span class="text-sm font-black text-slate-400 line-through leading-tight block">${escapeHtml(robuxLabel)}</span>
+                                    ${extraRobuxNote ? `<span class="text-[10px] font-bold text-slate-500 block mt-0.5">${escapeHtml(extraRobuxNote)}</span>` : ''}
+                                </div>
+                                <span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 text-[9.5px] font-extrabold shrink-0">
+                                    Đã hết
+                                </span>
+                            </div>
+                            <div class="mt-2">
+                                <div class="text-xs font-extrabold text-rose-300/90">${priceText} • Đã hết</div>
+                                <div class="text-[10px] text-slate-500 font-semibold mt-0.5 truncate">${escapeHtml(subLabel)}</div>
+                            </div>
+                        </button>
+                    `;
                 }
 
                 return `
-                    <button type="button" onclick="selectPackage('${pkg.id}')" class="relative rounded-xl bg-surface2 border border-white/10 p-3 text-left glass-card-hover flex flex-col justify-between min-h-[104px] ${isSelected ? 'pkg-selected' : ''}">
-                        ${pkg.hot && !pkg.isCustom ? `
+                    <button type="button" onclick="selectPackage('${pkg.id}')" class="relative rounded-xl bg-surface2 border border-white/10 p-3 text-left glass-card-hover flex flex-col justify-between min-h-[106px] ${isSelected ? 'pkg-selected' : ''}">
+                        ${pkg.hot ? `
                             <span class="absolute -top-2 right-2 px-1.5 py-0.5 rounded bg-gradient-to-r from-cyan-400 to-purple-500 text-[#05060A] text-[9px] font-black uppercase tracking-wider">
                                 Hot
                             </span>
@@ -1201,27 +1169,17 @@
                     </button>
                 `;
             }).join('');
-
-            const isCustomSelected = storeState.selectedPkgId === 'pkg-custom';
-            document.getElementById('customAmountBox').classList.toggle('ring-1', isCustomSelected);
-            document.getElementById('customAmountBox').classList.toggle('ring-cyan-400/50', isCustomSelected);
-
-            const customBase = Math.max(10, Math.min(500000, parseInt(storeState.customRobux, 10) || 0));
-            const customReceived = getReceivedRobuxForMethod(customBase, storeState.deliveryMethod);
-            const customPriceVnd = getPackagePriceVnd({ isCustom: true });
-
-            document.getElementById('customReceivedValueText').textContent = is1s
-                ? `${customReceived.toLocaleString('en-US')} R$ (giảm 60% từ ${customBase.toLocaleString('en-US')} R$) • ${formatVnd(customPriceVnd)}`
-                : `${customBase.toLocaleString('en-US')} R$ (100% Robux lậu) • ${formatVnd(customPriceVnd)}`;
         }
 
         function renderOrderSummary() {
+            const selectedPkg = getSelectedPackage();
             const baseRobux = getBaseRobuxAmount();
             const receivedRobux = getActiveRobuxAmount();
             const totalVnd = getCurrentTotalVnd();
             const isGroup = storeState.deliveryMethod === 'group';
 
             document.getElementById('summaryOrderPreviewCode').textContent = storeState.orderCode;
+            document.getElementById('summaryPackageName').textContent = `${baseRobux.toLocaleString('en-US')} Robux (${formatVnd(selectedPkg.priceVnd)})`;
             document.getElementById('summaryRobux').textContent = isGroup
                 ? formatRobux(receivedRobux)
                 : `${formatRobux(receivedRobux)} (gốc ${baseRobux.toLocaleString('en-US')} R$, -60%)`;
@@ -1288,6 +1246,7 @@
         }
 
         function refreshAllUI() {
+            getSelectedPackage();
             renderHeaderRate();
             renderTicker();
             renderAvatarPresetsAndPreview();
@@ -1328,30 +1287,24 @@
 
         function selectDeliveryMethod(method) {
             storeState.deliveryMethod = method === 'gamepass' ? 'gamepass' : 'group';
-            renderHeaderRate();
             renderPackagesGrid();
             renderOrderSummary();
             populateCheckoutModal();
             scheduleIconsRefresh();
+        }
+
+        function handleSoldOutPackageClick() {
+            showToast('Gói 20.000₫ đã hết — Vui lòng chọn gói khác');
         }
 
         function selectPackage(pkgId) {
-            storeState.selectedPkgId = pkgId;
-            if (pkgId === 'pkg-custom') {
-                const input = document.getElementById('customRobuxInput');
-                if (input) input.focus();
+            const pkg = PACKAGES.find(p => p.id === pkgId);
+            if (!pkg) return;
+            if (pkg.soldOut) {
+                handleSoldOutPackageClick();
+                return;
             }
-            renderHeaderRate();
-            renderPackagesGrid();
-            renderOrderSummary();
-            populateCheckoutModal();
-            scheduleIconsRefresh();
-        }
-
-        function handleCustomRobuxChange(val) {
-            const parsed = parseInt(val, 10);
-            storeState.customRobux = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(500000, parsed));
-            storeState.selectedPkgId = 'pkg-custom';
+            storeState.selectedPkgId = pkg.id;
             renderPackagesGrid();
             renderOrderSummary();
             populateCheckoutModal();
@@ -1422,17 +1375,28 @@
             }
         }
 
+        function applyQrImageSource(src) {
+            const imgEl = document.getElementById('qrCardImage');
+            const phEl = document.getElementById('qrCardPlaceholder');
+            if (!imgEl || !src) return;
+            imgEl.onload = () => {
+                imgEl.classList.remove('hidden');
+                if (phEl) phEl.classList.add('hidden');
+            };
+            imgEl.onerror = () => {
+                imgEl.classList.add('hidden');
+                if (phEl) phEl.classList.remove('hidden');
+            };
+            imgEl.src = src;
+        }
+
         function handleQrFileUpload(event) {
             const file = event && event.target && event.target.files ? event.target.files[0] : null;
             if (!file) return;
             const reader = new FileReader();
             reader.onload = e => {
-                const imgEl = document.getElementById('qrCardImage');
-                const phEl = document.getElementById('qrCardPlaceholder');
-                if (imgEl && e.target && e.target.result) {
-                    imgEl.src = e.target.result;
-                    imgEl.classList.remove('hidden');
-                    if (phEl) phEl.classList.add('hidden');
+                if (e.target && e.target.result) {
+                    applyQrImageSource(e.target.result);
                     showToast('Đã gắn ảnh QR sắc nét vào phiếu thanh toán');
                 }
             };
@@ -1478,11 +1442,6 @@
         }
 
         function openCheckoutModal(defaultTab) {
-            const robux = getActiveRobuxAmount();
-            if (robux < 1) {
-                showToast('Vui lòng chọn gói hoặc nhập số Robux hợp lệ');
-                return;
-            }
             storeState.orderCode = generateRandomOrderCode();
             renderOrderSummary();
             switchPaymentTab(defaultTab || storeState.paymentTab || 'qr');
@@ -1537,8 +1496,8 @@
             const methodLabel = is1s ? 'Robux 1s' : 'Robux lậu';
 
             const packageSummary = is1s
-                ? `${receivedRobux.toLocaleString('en-US')} Robux (gốc ${baseRobux.toLocaleString('en-US')} R$, -60%) • ${methodLabel} • ${formatVnd(totalVnd)}`
-                : `${receivedRobux.toLocaleString('en-US')} Robux • ${methodLabel} • ${formatVnd(totalVnd)}`;
+                ? `${receivedRobux.toLocaleString('en-US')} Robux (gốc ${baseRobux.toLocaleString('en-US')} R$, -60%) • ${methodLabel} • Giá gói ${formatVnd(totalVnd)}`
+                : `${receivedRobux.toLocaleString('en-US')} Robux • ${methodLabel} • Giá gói ${formatVnd(totalVnd)}`;
 
             storeState.submittedCardOrder = {
                 orderCode: newCode,
@@ -1577,7 +1536,7 @@
                 `Tên tài khoản Roblox: ${o.usernameDisplay}`,
                 `Gói Robux & Hình thức giao: ${o.packageSummary}`,
                 `Loại thẻ: ${o.carrier}`,
-                `Mệnh giá thẻ: ${formatVnd(o.denom)}`,
+                `Giá / Mệnh giá thẻ: ${formatVnd(o.denom)}`,
                 `Mã thẻ: ${o.pin}`,
                 `Số Seri: ${o.serial}`,
                 'Ghi chú: Chụp màn hình đơn này gửi cho Admin kiểm tra.',
@@ -1633,7 +1592,7 @@
         }
 
         // =====================================================================
-        // THÔNG BÁO GIẢ LẬP NGƯỜI NẠP TỰ ĐỘNG MỖI 2 GIÂY
+        // THÔNG BÁO NGƯỜI NẠP MÔ PHỎNG TỰ ĐỘNG ĐỔI MỖI 2 GIÂY
         // =====================================================================
         const BUYER_NOTIFICATION_POOL = [
             { user: 'GiaBao_RBL', robux: 1200, method: 'Robux lậu', amountVnd: 50000, time: 'Vừa xong' },
@@ -1641,11 +1600,11 @@
             { user: 'HoangPhuc_VN', robux: 2200, method: 'Robux lậu', amountVnd: 100000, time: 'Vừa xong' },
             { user: 'ThanhThao_Cute', robux: 880, method: 'Robux 1s', amountVnd: 100000, time: '3 giây trước' },
             { user: 'QuocDat_Blox', robux: 4400, method: 'Robux lậu', amountVnd: 200000, time: 'Vừa xong' },
-            { user: 'KhanhNgan_99', robux: 650, method: 'Robux lậu', amountVnd: 20000, time: '2 giây trước' },
+            { user: 'KhanhNgan_99', robux: 1200, method: 'Robux lậu', amountVnd: 50000, time: '2 giây trước' },
             { user: 'DuyKhang_Pro', robux: 1760, method: 'Robux 1s', amountVnd: 200000, time: 'Vừa xong' },
             { user: 'MaiAnh_Roblox', robux: 8800, method: 'Robux lậu', amountVnd: 500000, time: '4 giây trước' },
             { user: 'NhatMinh_YT', robux: 3520, method: 'Robux 1s', amountVnd: 500000, time: 'Vừa xong' },
-            { user: 'ThuyTien_Gaming', robux: 1200, method: 'Robux lậu', amountVnd: 50000, time: '2 giây trước' }
+            { user: 'ThuyTien_Gaming', robux: 2200, method: 'Robux lậu', amountVnd: 100000, time: '2 giây trước' }
         ];
 
         let buyerIndex = 0;
@@ -1667,7 +1626,7 @@
             timeEl.textContent = `• ${item.time || 'Vừa xong'}`;
             robuxEl.textContent = `${Number(item.robux || 0).toLocaleString('en-US')} Robux`;
             methodEl.textContent = item.method || 'Robux lậu';
-            amountEl.textContent = formatVnd(item.amountVnd || 20000);
+            amountEl.textContent = formatVnd(item.amountVnd || 50000);
 
             card.classList.remove('buyer-toast-enter');
             void card.offsetWidth;
@@ -1756,7 +1715,6 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('robloxUsernameInput').value = storeState.username;
-            document.getElementById('customRobuxInput').value = storeState.customRobux;
             refreshAllUI();
             cycleNextBuyerNotification();
             startBuyerNotificationLoop();
